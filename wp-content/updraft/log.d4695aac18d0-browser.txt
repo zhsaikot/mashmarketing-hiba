@@ -1,0 +1,227 @@
+0000.041 (R) [notice] Looking for db archive: file name: backup_2024-09-24-0733_mashmarketingco_0dde367acd39-db.gz
+0000.042 (R) [notice] Archive is expected to be size: 16391.8 KB: OK
+0000.051 (R) [notice] Looking for mu-plugins archive: file name: backup_2024-09-24-0733_mashmarketingco_0dde367acd39-mu-plugins.zip
+0000.052 (R) [notice] Archive is expected to be size: 12.5 KB: OK
+0000.055 (R) [notice] Looking for plugins archive: file name: backup_2024-09-24-0733_mashmarketingco_0dde367acd39-plugins.zip
+0000.057 (R) [notice] Archive is expected to be size: 30776.4 KB: OK
+0000.060 (R) [notice] Looking for themes archive: file name: backup_2024-09-24-0733_mashmarketingco_0dde367acd39-themes.zip
+0000.065 (R) [notice] Archive is expected to be size: 6049.2 KB: OK
+0000.071 (R) [notice] Looking for uploads archive: file name: backup_2024-09-24-0733_mashmarketingco_0dde367acd39-uploads.zip
+0000.073 (R) [notice] Archive is expected to be size: 17992.3 KB: OK
+0000.076 (R) [notice] Looking for others archive: file name: backup_2024-09-24-0733_mashmarketingco_0dde367acd39-others.zip
+0000.077 (R) [notice] Archive is expected to be size: 2.2 KB: OK
+0000.081 (R) [notice] Will not delete any archives after unpacking them, because there was no cloud storage for this backup
+0000.097 (R) [notice] Unpacking backup... (backup_2024-09-24-0733_mashmarketingco_0dde367acd39-db.gz, 16 Mb)
+0000.126 (R) [notice] Restoring the database (on a large site this can take a long time - if it times out (which can happen if your web hosting company has configured your hosting to limit resources) then you should use a different method, such as phpMyAdmin)...
+0000.283 (R) [notice] Enabling Maintenance mode&#8230;
+0000.347 (R) [notice] Backup of: https://maxobiz.works/mashmarketing.co
+0000.374 (R) [notice] Content URL: https://maxobiz.works/mashmarketing.co/wp-content
+0000.374 (R) [notice] Uploads URL: https://maxobiz.works/mashmarketing.co/wp-content/uploads
+0000.374 (R) [notice] Old table prefix: wp08_
+0000.374 (R) [notice] Old ABSPATH: /home4/maxobiz/maxobiz.works/mashmarketing.co/
+0000.374 (R) [notice] UpdraftPlus plugin slug: updraftplus/updraftplus.php
+0000.375 (R) [notice] Site information: multisite = 0
+0000.375 (R) [notice] Site information: sql_mode = NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION
+0000.377 (R) [notice] New table prefix: xc_
+0000.391 (R) [notice] Processing table (InnoDB):  wp08_options - will restore as: xc_options
+0001.530 (R) [notice] Atomic restore: dropping original table (wp_options)
+0001.560 (R) [notice] Atomic restore: renaming new table (xc_options) to final table name (wp_options)
+0003.156 (R) [notice] Table prefix has changed: changing option table field(s) accordingly: OK
+0003.172 (R) [notice] Search and replacing table: wp_options: rows: 451
+0003.409 (R) [notice] Processing table (InnoDB):  wp08_users - will restore as: xc_users
+0003.540 (R) [notice] Atomic restore: dropping original table (wp_users)
+0003.572 (R) [notice] Atomic restore: renaming new table (xc_users) to final table name (wp_users)
+0003.609 (R) [notice] Search and replacing table: wp_users: rows: 2
+0003.616 (R) [notice] Processing table (InnoDB):  wp08_usermeta - will restore as: xc_usermeta
+0003.701 (R) [notice] Atomic restore: dropping original table (wp_usermeta)
+0003.732 (R) [notice] Atomic restore: renaming new table (xc_usermeta) to final table name (wp_usermeta)
+0003.767 (R) [notice] Table prefix has changed: changing usermeta table field(s) accordingly: OK
+0003.769 (R) [notice] Search and replacing table: wp_usermeta: rows: 45
+0003.771 (R) [notice] Processing table (InnoDB):  wp08_commentmeta - will restore as: xc_commentmeta
+0004.097 (R) [notice] Atomic restore: dropping original table (wp_commentmeta)
+0004.207 (R) [notice] Atomic restore: renaming new table (xc_commentmeta) to final table name (wp_commentmeta)
+0004.771 (R) [notice] Search and replacing table: wp_commentmeta: rows: 0
+0004.771 (R) [notice] Processing table (InnoDB):  wp08_comments - will restore as: xc_comments
+0004.906 (R) [notice] Atomic restore: dropping original table (wp_comments)
+0004.939 (R) [notice] Atomic restore: renaming new table (xc_comments) to final table name (wp_comments)
+0004.983 (R) [notice] Search and replacing table: wp_comments: rows: 1
+0004.984 (R) [notice] Processing table (InnoDB):  wp08_links - will restore as: xc_links
+0005.060 (R) [notice] Atomic restore: dropping original table (wp_links)
+0005.094 (R) [notice] Atomic restore: renaming new table (xc_links) to final table name (wp_links)
+0005.135 (R) [notice] Search and replacing table: wp_links: rows: 0
+0005.136 (R) [notice] Processing table (InnoDB):  wp08_postmeta - will restore as: xc_postmeta
+0008.019 (R) [notice] Atomic restore: dropping original table (wp_postmeta)
+0008.058 (R) [notice] Atomic restore: renaming new table (xc_postmeta) to final table name (wp_postmeta)
+0008.099 (R) [notice] Search and replacing table: wp_postmeta: rows: 115
+0010.744 (R) [notice] Processing table (InnoDB):  wp08_posts - will restore as: xc_posts
+0014.666 (R) [notice] Database queries processed: 50 in 14.52 seconds
+0020.788 (R) [notice] Atomic restore: dropping original table (wp_posts)
+0020.834 (R) [notice] Atomic restore: renaming new table (xc_posts) to final table name (wp_posts)
+0020.900 (R) [notice] Search and replacing table: wp_posts: rows: 163
+0025.090 (R) [notice] Processing table (InnoDB):  wp08_term_relationships - will restore as: xc_term_relationships
+0025.211 (R) [notice] Atomic restore: dropping original table (wp_term_relationships)
+0025.282 (R) [notice] Atomic restore: renaming new table (xc_term_relationships) to final table name (wp_term_relationships)
+0025.430 (R) [notice] Skipping this table: data in this table (wp_term_relationships) should not be search/replaced
+0025.430 (R) [notice] Processing table (InnoDB):  wp08_term_taxonomy - will restore as: xc_term_taxonomy
+0025.544 (R) [notice] Atomic restore: dropping original table (wp_term_taxonomy)
+0025.577 (R) [notice] Atomic restore: renaming new table (xc_term_taxonomy) to final table name (wp_term_taxonomy)
+0025.618 (R) [notice] Search and replacing table: wp_term_taxonomy: rows: 5
+0025.619 (R) [notice] Processing table (InnoDB):  wp08_termmeta - will restore as: xc_termmeta
+0025.734 (R) [notice] Atomic restore: dropping original table (wp_termmeta)
+0025.772 (R) [notice] Atomic restore: renaming new table (xc_termmeta) to final table name (wp_termmeta)
+0025.807 (R) [notice] Search and replacing table: wp_termmeta: rows: 0
+0025.808 (R) [notice] Processing table (InnoDB):  wp08_terms - will restore as: xc_terms
+0025.930 (R) [notice] Atomic restore: dropping original table (wp_terms)
+0025.959 (R) [notice] Atomic restore: renaming new table (xc_terms) to final table name (wp_terms)
+0025.995 (R) [notice] Search and replacing table: wp_terms: rows: 5
+0025.996 (R) [notice] Processing table (InnoDB):  wp08_actionscheduler_actions - will restore as: xc_actionscheduler_actions
+0026.450 (R) [notice] Atomic restore: dropping original table (wp_actionscheduler_actions)
+0026.632 (R) [notice] Atomic restore: renaming new table (xc_actionscheduler_actions) to final table name (wp_actionscheduler_actions)
+0026.676 (R) [notice] Search and replacing table: wp_actionscheduler_actions: rows: 5
+0026.678 (R) [notice] Processing table (InnoDB):  wp08_actionscheduler_claims - will restore as: xc_actionscheduler_claims
+0026.759 (R) [notice] Atomic restore: dropping original table (wp_actionscheduler_claims)
+0026.763 (R) [notice] Atomic restore: renaming new table (xc_actionscheduler_claims) to final table name (wp_actionscheduler_claims)
+0026.796 (R) [notice] Search and replacing table: wp_actionscheduler_claims: rows: 0
+0026.797 (R) [notice] Processing table (InnoDB):  wp08_actionscheduler_groups - will restore as: xc_actionscheduler_groups
+0026.922 (R) [notice] Atomic restore: dropping original table (wp_actionscheduler_groups)
+0026.925 (R) [notice] Atomic restore: renaming new table (xc_actionscheduler_groups) to final table name (wp_actionscheduler_groups)
+0027.059 (R) [notice] Search and replacing table: wp_actionscheduler_groups: rows: 2
+0027.060 (R) [notice] Processing table (InnoDB):  wp08_actionscheduler_logs - will restore as: xc_actionscheduler_logs
+0027.152 (R) [notice] Atomic restore: dropping original table (wp_actionscheduler_logs)
+0027.156 (R) [notice] Atomic restore: renaming new table (xc_actionscheduler_logs) to final table name (wp_actionscheduler_logs)
+0027.192 (R) [notice] Search and replacing table: wp_actionscheduler_logs: rows: 13
+0027.194 (R) [notice] Processing table (InnoDB):  wp08_ce4wp_abandoned_checkout - will restore as: xc_ce4wp_abandoned_checkout
+0027.263 (R) [notice] Atomic restore: dropping original table (wp_ce4wp_abandoned_checkout)
+0027.268 (R) [notice] Atomic restore: renaming new table (xc_ce4wp_abandoned_checkout) to final table name (wp_ce4wp_abandoned_checkout)
+0027.462 (R) [notice] Search and replacing table: wp_ce4wp_abandoned_checkout: rows: 0
+0027.462 (R) [notice] Processing table (InnoDB):  wp08_ce4wp_contacts - will restore as: xc_ce4wp_contacts
+0027.538 (R) [notice] Atomic restore: dropping original table (wp_ce4wp_contacts)
+0027.541 (R) [notice] Atomic restore: renaming new table (xc_ce4wp_contacts) to final table name (wp_ce4wp_contacts)
+0027.578 (R) [notice] Search and replacing table: wp_ce4wp_contacts: rows: 0
+0027.578 (R) [notice] Processing table (InnoDB):  wp08_e_events - will restore as: xc_e_events
+0027.657 (R) [notice] Atomic restore: dropping original table (wp_e_events)
+0027.660 (R) [notice] Atomic restore: renaming new table (xc_e_events) to final table name (wp_e_events)
+0027.693 (R) [notice] Search and replacing table: wp_e_events: rows: 1
+0027.695 (R) [notice] Processing table (InnoDB):  wp08_e_submissions - will restore as: xc_e_submissions
+0027.920 (R) [notice] Atomic restore: dropping original table (wp_e_submissions)
+0027.924 (R) [notice] Atomic restore: renaming new table (xc_e_submissions) to final table name (wp_e_submissions)
+0027.979 (R) [notice] Search and replacing table: wp_e_submissions: rows: 0
+0027.980 (R) [notice] Processing table (InnoDB):  wp08_e_submissions_actions_log - will restore as: xc_e_submissions_actions_log
+0028.104 (R) [notice] Atomic restore: dropping original table (wp_e_submissions_actions_log)
+0028.110 (R) [notice] Atomic restore: renaming new table (xc_e_submissions_actions_log) to final table name (wp_e_submissions_actions_log)
+0028.165 (R) [notice] Search and replacing table: wp_e_submissions_actions_log: rows: 0
+0028.166 (R) [notice] Processing table (InnoDB):  wp08_e_submissions_values - will restore as: xc_e_submissions_values
+0028.266 (R) [notice] Database queries processed: 100 in 28.12 seconds
+0028.267 (R) [notice] Atomic restore: dropping original table (wp_e_submissions_values)
+0028.278 (R) [notice] Atomic restore: renaming new table (xc_e_submissions_values) to final table name (wp_e_submissions_values)
+0028.430 (R) [notice] Search and replacing table: wp_e_submissions_values: rows: 0
+0028.431 (R) [notice] Processing table (InnoDB):  wp08_wpforms_logs - will restore as: xc_wpforms_logs
+0028.486 (R) [notice] Atomic restore: dropping original table (wp_wpforms_logs)
+0028.490 (R) [notice] Atomic restore: renaming new table (xc_wpforms_logs) to final table name (wp_wpforms_logs)
+0028.534 (R) [notice] Search and replacing table: wp_wpforms_logs: rows: 0
+0028.534 (R) [notice] Processing table (InnoDB):  wp08_wpforms_payment_meta - will restore as: xc_wpforms_payment_meta
+0028.608 (R) [notice] Atomic restore: dropping original table (wp_wpforms_payment_meta)
+0028.612 (R) [notice] Atomic restore: renaming new table (xc_wpforms_payment_meta) to final table name (wp_wpforms_payment_meta)
+0028.650 (R) [notice] Search and replacing table: wp_wpforms_payment_meta: rows: 0
+0028.651 (R) [notice] Processing table (InnoDB):  wp08_wpforms_payments - will restore as: xc_wpforms_payments
+0028.814 (R) [notice] Atomic restore: dropping original table (wp_wpforms_payments)
+0028.819 (R) [notice] Atomic restore: renaming new table (xc_wpforms_payments) to final table name (wp_wpforms_payments)
+0028.859 (R) [notice] Search and replacing table: wp_wpforms_payments: rows: 0
+0028.860 (R) [notice] Processing table (InnoDB):  wp08_wpforms_tasks_meta - will restore as: xc_wpforms_tasks_meta
+0028.916 (R) [notice] Atomic restore: dropping original table (wp_wpforms_tasks_meta)
+0028.926 (R) [notice] Atomic restore: renaming new table (xc_wpforms_tasks_meta) to final table name (wp_wpforms_tasks_meta)
+0028.965 (R) [notice] Search and replacing table: wp_wpforms_tasks_meta: rows: 1
+0028.966 (R) [notice] Processing table (InnoDB):  wp08_yoast_indexable - will restore as: xc_yoast_indexable
+0029.091 (R) [notice] Atomic restore: dropping original table (wp_yoast_indexable)
+0029.095 (R) [notice] Atomic restore: renaming new table (xc_yoast_indexable) to final table name (wp_yoast_indexable)
+0029.140 (R) [notice] Search and replacing table: wp_yoast_indexable: rows: 0
+0029.141 (R) [notice] Processing table (InnoDB):  wp08_yoast_indexable_hierarchy - will restore as: xc_yoast_indexable_hierarchy
+0029.221 (R) [notice] Atomic restore: dropping original table (wp_yoast_indexable_hierarchy)
+0029.228 (R) [notice] Atomic restore: renaming new table (xc_yoast_indexable_hierarchy) to final table name (wp_yoast_indexable_hierarchy)
+0029.568 (R) [notice] Search and replacing table: wp_yoast_indexable_hierarchy: rows: 0
+0029.568 (R) [notice] Processing table (InnoDB):  wp08_yoast_migrations - will restore as: xc_yoast_migrations
+0030.216 (R) [notice] Atomic restore: dropping original table (wp_yoast_migrations)
+0030.222 (R) [notice] Atomic restore: renaming new table (xc_yoast_migrations) to final table name (wp_yoast_migrations)
+0030.265 (R) [notice] Search and replacing table: wp_yoast_migrations: rows: 24
+0030.266 (R) [notice] Processing table (InnoDB):  wp08_yoast_primary_term - will restore as: xc_yoast_primary_term
+0030.345 (R) [notice] Atomic restore: dropping original table (wp_yoast_primary_term)
+0030.349 (R) [notice] Atomic restore: renaming new table (xc_yoast_primary_term) to final table name (wp_yoast_primary_term)
+0030.383 (R) [notice] Search and replacing table: wp_yoast_primary_term: rows: 0
+0030.383 (R) [notice] Processing table (InnoDB):  wp08_yoast_seo_links - will restore as: xc_yoast_seo_links
+0030.383 (R) [notice] Requested character set (utf8) is not present - changing to utf8mb3.
+0030.470 (R) [notice] Disabling Maintenance mode&#8230;
+0030.471 (R) [notice] Atomic restore: dropping original table (wp_yoast_seo_links)
+0030.476 (R) [notice] Atomic restore: renaming new table (xc_yoast_seo_links) to final table name (wp_yoast_seo_links)
+0030.516 (R) [notice] Search and replacing table: wp_yoast_seo_links: rows: 0
+0030.516 (R) [notice] Finished: lines processed: 124 in 30.37 seconds
+0030.519 (R) [notice] Cleaning up rubbish...
+0030.521 (R) [notice] Database search and replace: replace https://maxobiz.works/mashmarketing.co in backup dump with http://mash-marketing.local
+0030.521 (R) [notice] Database search and replace: replace http://www.maxobiz.works/mashmarketing.co in backup dump with http://mash-marketing.local
+0030.521 (R) [notice] Database search and replace: replace http://maxobiz.works/mashmarketing.co in backup dump with http://mash-marketing.local
+0030.522 (R) [notice] Database search and replace: replace https://www.maxobiz.works/mashmarketing.co in backup dump with http://mash-marketing.local
+0030.522 (R) [notice] Database search and replace: replace /home4/maxobiz/maxobiz.works/mashmarketing.co in backup dump with C:\Users\zhsai\Local Sites\mash-marketing\app\public
+0030.526 (R) [notice] Search and replacing table: wp_actionscheduler_actions: already done
+0030.526 (R) [notice] Search and replacing table: wp_actionscheduler_claims: already done
+0030.527 (R) [notice] Search and replacing table: wp_actionscheduler_groups: already done
+0030.528 (R) [notice] Search and replacing table: wp_actionscheduler_logs: already done
+0030.528 (R) [notice] Search and replacing table: wp_ce4wp_abandoned_checkout: already done
+0030.529 (R) [notice] Search and replacing table: wp_ce4wp_contacts: already done
+0030.529 (R) [notice] Search and replacing table: wp_commentmeta: already done
+0030.530 (R) [notice] Search and replacing table: wp_comments: already done
+0030.530 (R) [notice] Search and replacing table: wp_e_events: already done
+0030.530 (R) [notice] Search and replacing table: wp_e_submissions: already done
+0030.531 (R) [notice] Search and replacing table: wp_e_submissions_actions_log: already done
+0030.531 (R) [notice] Search and replacing table: wp_e_submissions_values: already done
+0030.531 (R) [notice] Search and replacing table: wp_links: already done
+0030.531 (R) [notice] Search and replacing table: wp_options: already done
+0030.532 (R) [notice] Search and replacing table: wp_postmeta: already done
+0030.532 (R) [notice] Search and replacing table: wp_posts: already done
+0030.532 (R) [notice] Search and replacing table: wp_term_relationships: already done
+0030.533 (R) [notice] Search and replacing table: wp_term_taxonomy: already done
+0030.533 (R) [notice] Search and replacing table: wp_termmeta: already done
+0030.534 (R) [notice] Search and replacing table: wp_terms: already done
+0030.534 (R) [notice] Search and replacing table: wp_usermeta: already done
+0030.535 (R) [notice] Search and replacing table: wp_users: already done
+0030.535 (R) [notice] Search and replacing table: wp_wpforms_logs: already done
+0030.536 (R) [notice] Search and replacing table: wp_wpforms_payment_meta: already done
+0030.536 (R) [notice] Search and replacing table: wp_wpforms_payments: already done
+0030.537 (R) [notice] Search and replacing table: wp_wpforms_tasks_meta: already done
+0030.537 (R) [notice] Search and replacing table: wp_yoast_indexable: already done
+0030.538 (R) [notice] Search and replacing table: wp_yoast_indexable_hierarchy: already done
+0030.538 (R) [notice] Search and replacing table: wp_yoast_migrations: already done
+0030.539 (R) [notice] Search and replacing table: wp_yoast_primary_term: already done
+0030.539 (R) [notice] Search and replacing table: wp_yoast_seo_links: already done
+0030.540 (R) [notice] Tables examined: 30
+0030.540 (R) [notice] Rows examined: 833
+0030.540 (R) [notice] Changes made: 187
+0030.541 (R) [notice] SQL update commands run: 187
+0030.541 (R) [notice] Errors: 0
+0030.541 (R) [notice] Time taken (seconds): 7.266
+0030.602 (R) [notice] Unpacking backup... (backup_2024-09-24-0733_mashmarketingco_0dde367acd39-mu-plugins.zip, 0 MB)
+0030.623 (R) [notice] Unzip progress: 2 out of 2 files (47.5 KB, mu-plugins/endurance-page-cache.php)
+0030.625 (R) [notice] Moving old data out of the way...
+0030.626 (R) [notice] Moving unpacked backup into place...
+0030.629 (R) [notice] Cleaning up rubbish...
+0030.650 (R) [notice] Unpacking backup... (backup_2024-09-24-0733_mashmarketingco_0dde367acd39-plugins.zip, 30.1 MB)
+0031.549 (R) [notice] Unzip progress: 1109 out of 6148 files (355 B, plugins/elementor/assets/lib/animations/styles/e-animation-buzz.min.css)
+0035.794 (R) [notice] Unzip progress: 2110 out of 6148 files (18.3 MB, plugins/elementor/assets/js/editor.min.js)
+0045.008 (R) [notice] Unzip progress: 3111 out of 6148 files (58.9 MB, plugins/elementor/core/kits/documents/tabs/settings-site-identity.php)
+0050.745 (R) [notice] Unzip progress: 4112 out of 6148 files (71.6 MB, plugins/updraftplus/vendor/symfony/polyfill-intl-normalizer/Normalizer.php)
+0057.654 (R) [notice] Unzip progress: 5113 out of 6148 files (100.9 MB, plugins/essential-addons-for-elementor-lite/assets/admin/images/layout-previews/post-grid-one.png)
+0067.980 (R) [notice] Unzip progress: 6114 out of 6148 files (113.8 MB, plugins/elementor-pro/core/app/modules/import-export/runners/revert/templates.php)
+0068.236 (R) [notice] Unzip progress: 6148 out of 6148 files (113.9 MB, plugins/elementor-pro/core/integrations/actions/action-base.php)
+0068.264 (R) [notice] Moving old data out of the way...
+0068.851 (R) [notice] Moving unpacked backup into place...
+0071.218 (R) [notice] Cleaning up rubbish...
+0071.244 (R) [notice] Unpacking backup... (backup_2024-09-24-0733_mashmarketingco_0dde367acd39-themes.zip, 5.9 MB)
+0076.649 (R) [notice] Unzip progress: 1002 out of 1066 files (14.7 MB, themes/astra/assets/js/unminified/flexibility.js)
+0077.397 (R) [notice] Unzip progress: 1066 out of 1066 files (20.3 MB, themes/astra/style.css)
+0077.424 (R) [notice] Moving old data out of the way...
+0078.621 (R) [notice] Moving unpacked backup into place...
+0079.134 (R) [notice] Cleaning up rubbish...
+0079.407 (R) [notice] Unpacking backup... (backup_2024-09-24-0733_mashmarketingco_0dde367acd39-uploads.zip, 17.6 MB)
+0080.338 (R) [notice] Unzip progress: 145 out of 145 files (21.2 MB, uploads/essential-addons-elementor/eael-10.css)
+0080.504 (R) [notice] Unpacking backup... (backup_2024-09-24-0733_mashmarketingco_0dde367acd39-others.zip, 0 MB)
+0080.538 (R) [notice] Unzip progress: 10 out of 10 files (825 B, index.php)
+0080.572 (R) [notice] Cleaning up rubbish...
+0080.799 (R) [notice] Restore successful!
