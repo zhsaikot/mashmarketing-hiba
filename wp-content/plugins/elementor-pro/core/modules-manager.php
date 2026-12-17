@@ -16,6 +16,7 @@ final class Modules_Manager {
 
 	public function __construct() {
 		$modules = [
+			'admin-notices',
 			'query-control',
 			'custom-attributes',
 			'custom-css',
@@ -32,10 +33,17 @@ final class Modules_Manager {
 			'admin-top-bar',
 			'notes',
 			'announcements',
-			'display-conditions',
 			'element-manager',
+			'checklist',
 
 			// Modules with Widgets.
+			'attributes',
+			'atomic-widgets',
+			'atomic-form',
+			'atomic-carousel',
+			'collection-loop',
+			'display-conditions',
+			'transitions',
 			'theme-builder',
 			'loop-builder',
 			'off-canvas',
@@ -75,6 +83,12 @@ final class Modules_Manager {
 			'link-in-bio',
 			'floating-buttons',
 			'search',
+			'cloud-library',
+			'variables',
+			'atomic-custom-icons',
+			'editor-one',
+			'interactions',
+			'mcp',
 		];
 
 		foreach ( $modules as $module_name ) {

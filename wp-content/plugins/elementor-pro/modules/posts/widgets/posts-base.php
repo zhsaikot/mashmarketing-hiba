@@ -256,20 +256,25 @@ abstract class Posts_Base extends Base_Widget {
 				'label' => esc_html__( 'Alignment', 'elementor-pro' ),
 				'type' => Controls_Manager::CHOOSE,
 				'options' => [
-					'left' => [
-						'title' => esc_html__( 'Left', 'elementor-pro' ),
+					'start' => [
+						'title' => esc_html__( 'Start', 'elementor-pro' ),
 						'icon' => 'eicon-text-align-left',
 					],
 					'center' => [
 						'title' => esc_html__( 'Center', 'elementor-pro' ),
 						'icon' => 'eicon-text-align-center',
 					],
-					'right' => [
-						'title' => esc_html__( 'Right', 'elementor-pro' ),
+					'end' => [
+						'title' => esc_html__( 'End', 'elementor-pro' ),
 						'icon' => 'eicon-text-align-right',
 					],
 				],
 				'default' => 'center',
+				'classes' => 'elementor-control-start-end',
+				'selectors_dictionary' => [
+					'left' => is_rtl() ? 'end' : 'start',
+					'right' => is_rtl() ? 'start' : 'end',
+				],
 				'selectors' => [
 					'{{WRAPPER}} .elementor-pagination' => 'text-align: {{VALUE}};',
 				],
@@ -731,11 +736,15 @@ abstract class Posts_Base extends Base_Widget {
 			$url = $this->get_wp_link_page_url_for_normal_page_load( $url );
 		}
 
-		return esc_url( $url );
+		return esc_url( apply_filters( 'elementor/posts/wp_link_page', $url ) );
 	}
 
 	public function is_allow_to_use_custom_page_option() {
-		return 'ajax' === $this->get_settings_for_display( 'pagination_load_type' ) || 'yes' === $this->get_settings_for_display( 'pagination_individual_handle' );
+		if ( 'ajax' === $this->get_settings_for_display( 'pagination_load_type' ) || 'yes' === $this->get_settings_for_display( 'pagination_individual_handle' ) ) {
+			return true;
+		}
+
+		return $this->has_multiple_posts_widgets_on_page();
 	}
 
 	protected function get_base_url_for_rest_request( $post_id, $url ) {
@@ -888,8 +897,27 @@ abstract class Posts_Base extends Base_Widget {
 	 */
 	private function get_wp_link_page_url_for_custom_page_option( $url, $i, $post_id ) {
 		$base_raw_url = $this->is_rest_request() ? $this->get_base_url_for_rest_request( $post_id, $url ) : $this->get_base_url();
+		$pagination_key = 'e-page-' . $this->get_id();
 
-		return $this->format_query_string_concatenation( $base_raw_url . '&e-page-' . $this->get_id() . '=' . $i );
+		if ( 'yes' === $this->get_settings_for_display( 'pagination_individual_handle' ) ) {
+			$base_raw_url .= $this->get_pagination_query_vars_for_others_individually_paginated_widgets( $pagination_key );
+		}
+
+		return $this->format_query_string_concatenation( $base_raw_url . '&' . $pagination_key . '=' . $i );
+	}
+
+	private function get_pagination_query_vars_for_others_individually_paginated_widgets( string $pagination_key ): string {
+		wp_parse_str( htmlspecialchars_decode( Utils::_unstable_get_super_global_value( $_SERVER, 'QUERY_STRING' ) ), $query_params );
+
+		$e_page = '';
+
+		foreach ( $query_params as $param_key => $param_value ) {
+			if ( false !== strpos( $param_key, 'e-page' ) && $pagination_key !== $param_key ) {
+				$e_page .= '&' . $param_key . '=' . $param_value;
+			}
+		}
+
+		return $e_page;
 	}
 
 	/**

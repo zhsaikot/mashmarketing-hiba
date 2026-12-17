@@ -17,11 +17,17 @@ use Elementor\Core\Documents_Manager;
 use Elementor\Settings;
 use Elementor\Core\Common\Modules\Ajax\Module as Ajax;
 use ElementorPro\Modules\Woocommerce\Classes\Products_Renderer;
+use ElementorPro\Modules\Woocommerce\CollectionLoop\Product_Taxonomy_Template_Type;
+use ElementorPro\Modules\Woocommerce\CollectionLoop\Product_Template_Type;
 use ElementorPro\Modules\Woocommerce\Widgets\Products as Products_Widget;
-use ElementorPro\Modules\Woocommerce\Data\Controller as WoocommerceDataController;
+use ElementorPro\Modules\CollectionLoop\Query\TemplateTypes\Template_Type_Registry;
 use Elementor\Icons_Manager;
 use ElementorPro\Modules\LoopBuilder\Module as LoopBuilderModule;
 use ElementorPro\License\API;
+use Elementor\App\Modules\ImportExportCustomization\Processes\Import;
+use Elementor\App\Modules\ImportExportCustomization\Processes\Revert;
+use ElementorPro\Modules\Woocommerce\ImportExportCustomization\Woocommerce_Settings;
+use ElementorPro\Modules\Woocommerce\ImportExportCustomization\Woocommerce_Settings_Revert;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
@@ -80,6 +86,7 @@ class Module extends Module_Base {
 		'woocommerce-notices' => 'Notices',
 		'wc-single-elements' => 'Single_Elements',
 	];
+	const WIDGET_HAS_CUSTOM_BREAKPOINTS = true;
 
 	protected $docs_types = [];
 	protected $use_mini_cart_template;
@@ -250,7 +257,7 @@ class Module extends Module_Base {
 				<span class="elementor-button-icon">
 					<span class="elementor-button-icon-qty" data-counter="<?php echo esc_attr( $product_count ); ?>"><?php echo $product_count; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 					<?php self::render_menu_icon( $settings, $icon ); ?>
-					<span class="elementor-screen-only"><?php esc_html_e( 'Cart', 'elementor-pro' ); ?></span>
+					<span class="elementor-screen-only"><?php echo esc_html__( 'Cart', 'elementor-pro' ); ?></span>
 				</span>
 			</a>
 		</div>
@@ -836,6 +843,15 @@ class Module extends Module_Base {
 		$this->add_products_to_options( $form, '_elementor_source' );
 	}
 
+	public function register_collection_loop_template_types( Template_Type_Registry $registry ): void {
+		if ( ! class_exists( 'WooCommerce' ) ) {
+			return;
+		}
+
+		$registry->register( new Product_Template_Type() );
+		$registry->register( new Product_Taxonomy_Template_Type() );
+	}
+
 	public function add_products_type_to_loop_settings_query( $form ) {
 		$this->add_products_to_options( $form, 'source' );
 	}
@@ -990,20 +1006,6 @@ class Module extends Module_Base {
 		}
 
 		return ! empty( $this->woocommerce_notices_elements ) ? $this->woocommerce_notices_elements : [];
-	}
-
-	public function custom_gutenberg_woocommerce_notice() {
-		$min_suffix = Utils::is_script_debug() ? '' : '.min';
-
-		wp_enqueue_script(
-			'elementor-gutenberg-woocommerce-notice',
-			ELEMENTOR_PRO_URL . '/assets/js/gutenberg-woocommerce-notice' . $min_suffix . '.js',
-			[ 'wp-blocks' ],
-			ELEMENTOR_PRO_VERSION,
-			false
-		);
-
-		wp_set_script_translations( 'elementor-gutenberg-woocommerce-notice', 'elementor-pro' );
 	}
 
 	public function e_notices_css() {
@@ -1374,16 +1376,27 @@ class Module extends Module_Base {
 		return Plugin::elementor()->preview->is_preview_mode() || is_preview();
 	}
 
+	public function register_import_runner( Import $import ) {
+		$import->register( new Woocommerce_Settings() );
+	}
+
+	public function register_revert_runner( Revert $revert ) {
+		$revert->register( new Woocommerce_Settings_Revert() );
+	}
+
 	public function __construct() {
 		parent::__construct();
 
-		new WoocommerceDataController();
+		add_action( 'elementor/import-export-customization/import-kit', [ $this, 'register_import_runner' ] );
+		add_action( 'elementor/import-export-customization/revert-kit', [ $this, 'register_revert_runner' ] );
 
 		add_action( 'elementor/kit/register_tabs', [ $this, 'init_site_settings' ], 1, 40 );
 		$this->add_update_kit_settings_hooks();
 
 		add_action( 'elementor/template-library/create_new_dialog_fields', [ $this, 'add_products_type_to_template_popup' ], 11 );
 		add_action( 'elementor-pro/modules/loop-builder/documents/loop/query_settings', [ $this, 'add_products_type_to_loop_settings_query' ], 11 );
+
+		add_action( Template_Type_Registry::REGISTER_ACTION, [ $this, 'register_collection_loop_template_types' ] );
 
 		add_action( 'elementor/template-library/create_new_dialog_fields', [ $this, 'add_products_taxonomy_type_to_template_popup' ], 13 );
 		add_action( 'elementor-pro/modules/loop-builder/documents/loop/query_settings', [ $this, 'add_products_taxonomy_type_to_loop_settings_query' ], 13 );
@@ -1496,7 +1509,6 @@ class Module extends Module_Base {
 		// WooCommerce Notice Site Settings
 		add_filter( 'body_class', [ $this, 'e_notices_body_classes' ] );
 		add_filter( 'wp_enqueue_scripts', [ $this, 'e_notices_css' ] );
-		add_action( 'enqueue_block_editor_assets', [ $this, 'custom_gutenberg_woocommerce_notice' ] );
 
 		add_filter( 'elementor/query/query_args', function( $query_args, $widget ) {
 			return $this->loop_query( $query_args, $widget );
@@ -1510,7 +1522,7 @@ class Module extends Module_Base {
 			return $this->populate_persistent_settings( $config );
 		});
 
-		add_action( 'wp_enqueue_scripts', [ $this, 'register_style' ] );
+		add_action( 'elementor/frontend/after_register_styles', [ $this, 'register_styles' ] );
 	}
 
 	public function add_system_status_data( $response, $system_status, $request ) {
@@ -1560,6 +1572,8 @@ class Module extends Module_Base {
 	}
 
 	private function parse_loop_query_args( $widget, $query_args ) {
+		global $wp_query;
+
 		$settings = $this->adjust_setting_for_product_renderer( $widget );
 
 		// For Products_Renderer.
@@ -1571,7 +1585,9 @@ class Module extends Module_Base {
 
 		$parsed_query_args = $shortcode->parse_query_args();
 
-		unset( $parsed_query_args['fields'] );
+		if ( empty( $wp_query->include_field_ids_arg ) ) {
+			unset( $parsed_query_args['fields'] );
+		}
 
 		$override_various_query_args = array_filter( $query_args, function( $key ) {
 			return in_array( $key, [ 'posts_per_page', 'offset', 'paged' ], true );
@@ -1658,17 +1674,46 @@ class Module extends Module_Base {
 	/**
 	 * Register styles.
 	 *
-	 * At build time, Elementor compiles `/modules/woocommerce/assets/scss/frontend.scss`
-	 * to `/assets/css/widget-woocommerce.min.css`.
+	 * At build time, Elementor compiles `/modules/woocommerce/assets/scss/widgets/*.scss`
+	 * to `/assets/css/widget-*.min.css`.
 	 *
 	 * @return void
 	 */
-	public function register_style() {
-		wp_register_style(
-			'widget-woocommerce',
-			$this->get_css_assets_url( 'widget-woocommerce', null, true, true ),
-			[],
-			ELEMENTOR_PRO_VERSION
-		);
+	public function register_styles(): void {
+		$direction_suffix = is_rtl() ? '-rtl' : '';
+		$widget_styles = $this->get_widgets_style_list();
+		$has_custom_breakpoints = Plugin::elementor()->breakpoints->has_custom_breakpoints();
+
+		foreach ( $widget_styles as $widget_style_name => $widget_has_responsive_style ) {
+			$should_load_responsive_css = $widget_has_responsive_style ? $has_custom_breakpoints : false;
+
+			wp_register_style(
+				$widget_style_name,
+				Plugin::get_frontend_file_url( "{$widget_style_name}{$direction_suffix}.min.css", $should_load_responsive_css ),
+				[ 'elementor-frontend' ],
+				$should_load_responsive_css ? null : ELEMENTOR_PRO_VERSION
+			);
+		}
+	}
+
+	private function get_widgets_style_list(): array {
+		return [
+			'widget-woocommerce-cart' => self::WIDGET_HAS_CUSTOM_BREAKPOINTS,
+			'widget-woocommerce-categories' => ! self::WIDGET_HAS_CUSTOM_BREAKPOINTS,
+			'widget-woocommerce-checkout-page' => self::WIDGET_HAS_CUSTOM_BREAKPOINTS,
+			'widget-woocommerce-menu-cart' => self::WIDGET_HAS_CUSTOM_BREAKPOINTS,
+			'widget-woocommerce-my-account' => self::WIDGET_HAS_CUSTOM_BREAKPOINTS,
+			'widget-woocommerce-notices' => ! self::WIDGET_HAS_CUSTOM_BREAKPOINTS,
+			'widget-woocommerce-product-add-to-cart' => self::WIDGET_HAS_CUSTOM_BREAKPOINTS,
+			'widget-woocommerce-product-additional-information' => ! self::WIDGET_HAS_CUSTOM_BREAKPOINTS,
+			'widget-woocommerce-product-data-tabs' => ! self::WIDGET_HAS_CUSTOM_BREAKPOINTS,
+			'widget-woocommerce-product-images' => ! self::WIDGET_HAS_CUSTOM_BREAKPOINTS,
+			'widget-woocommerce-product-meta' => ! self::WIDGET_HAS_CUSTOM_BREAKPOINTS,
+			'widget-woocommerce-product-price' => ! self::WIDGET_HAS_CUSTOM_BREAKPOINTS,
+			'widget-woocommerce-product-rating' => ! self::WIDGET_HAS_CUSTOM_BREAKPOINTS,
+			'widget-woocommerce-products' => ! self::WIDGET_HAS_CUSTOM_BREAKPOINTS,
+			'widget-woocommerce-products-archive' => self::WIDGET_HAS_CUSTOM_BREAKPOINTS,
+			'widget-woocommerce-purchase-summary' => self::WIDGET_HAS_CUSTOM_BREAKPOINTS,
+		];
 	}
 }
