@@ -2,4 +2,5 @@
 deployment:
   tasks:
     - export DEPLOYPATH=/home/mashmark/public_html/
-    - /bin/rsync -av --exclude='.git' --exclude='.cpanel.yml' --exclude='wp-config.php' --exclude='local-xdebuginfo.php' --exclude='README.md' ./ $DEPLOYPATH
+    - /bin/cp -Rf wp-admin wp-content wp-includes $DEPLOYPATH
+    - /bin/cp -f index.php wp-activate.php wp-blog-header.php wp-comments-post.php wp-cron.php wp-links-opml.php wp-load.php wp-login.php wp-mail.php wp-settings.php wp-signup.php wp-trackback.php xmlrpc.php .htaccess $DEPLOYPATH
