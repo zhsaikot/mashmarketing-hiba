@@ -1,0 +1,5 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/mashmark/public_html/
+    - /bin/rsync -av --exclude='.git' --exclude='.cpanel.yml' --exclude='wp-config.php' --exclude='local-xdebuginfo.php' --exclude='README.md' ./ $DEPLOYPATH
