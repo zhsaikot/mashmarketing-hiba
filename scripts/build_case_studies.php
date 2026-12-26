@@ -841,7 +841,7 @@ if ( ! $has_cs_menu ) {
 // 4. UPDATE FOOTER (ID 25) — add Case Studies alongside Privacy Policy
 // =========================================================================
 $footer_raw = get_post_meta( 25, '_elementor_data', true );
-if ( $footer_raw && strpos( $footer_raw, '/case-studies/' ) === false ) {
+if ( $footer_raw && stripos( $footer_raw, 'Case Studies' ) === false ) {
 	$footer_data = json_decode( $footer_raw, true );
 	$added_footer = false;
 	$walk_footer = function( &$nodes ) use ( &$walk_footer, &$added_footer ) {
