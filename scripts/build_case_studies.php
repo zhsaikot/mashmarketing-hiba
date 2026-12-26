@@ -1,7 +1,8 @@
 <?php
 /**
  * Builds the Mash Marketers Case Studies hub page (/case-studies/)
- * and 4 individual Case Study detail pages using native Elementor Flexbox Containers.
+ * and 4 individual Case Study detail pages using 100% NATIVE Elementor
+ * Flexbox/Grid Containers & native widgets (ZERO <style> / HTML widgets).
  * Idempotent: updates existing pages by slug/path instead of duplicating.
  */
 
@@ -12,16 +13,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 $GLOBALS['mash_cs_seq'] = 1;
 function mash_cs_id( $prefix = 'cs' ) {
 	$n = $GLOBALS['mash_cs_seq']++;
-	return substr( md5( $prefix . '_' . $n . '_mash_cs' ), 0, 7 );
+	return substr( md5( $prefix . '_' . $n . '_mash_cs_native' ), 0, 7 );
 }
 
 function mash_cs_container( $settings, $elements = array() ) {
+	$is_inner = ! empty( $settings['_is_inner'] );
+	unset( $settings['_is_inner'] );
 	return array(
 		'id'       => mash_cs_id( 'con' ),
 		'elType'   => 'container',
 		'settings' => $settings,
 		'elements' => $elements,
-		'isInner'  => ! empty( $settings['_is_inner'] ),
+		'isInner'  => $is_inner,
 	);
 }
 
@@ -37,14 +40,14 @@ function mash_cs_widget( $type, $settings ) {
 
 function mash_cs_heading( $text, $tag = 'h2', $color = '#0C0C0C', $size = 36, $weight = '700', $extra = array() ) {
 	$defaults = array(
-		'title'                      => $text,
-		'header_size'                => $tag,
-		'title_color'                => $color,
-		'typography_typography'      => 'custom',
-		'typography_font_family'     => 'Poppins',
-		'typography_font_size'       => array( 'unit' => 'px', 'size' => $size, 'sizes' => array() ),
-		'typography_font_weight'     => $weight,
-		'typography_line_height'     => array( 'unit' => 'em', 'size' => 1.22, 'sizes' => array() ),
+		'title'                  => $text,
+		'header_size'            => $tag,
+		'title_color'            => $color,
+		'typography_typography'  => 'custom',
+		'typography_font_family' => 'Poppins',
+		'typography_font_size'   => array( 'unit' => 'px', 'size' => $size, 'sizes' => array() ),
+		'typography_font_weight' => $weight,
+		'typography_line_height' => array( 'unit' => 'em', 'size' => 1.24, 'sizes' => array() ),
 	);
 	return mash_cs_widget( 'heading', array_merge( $defaults, $extra ) );
 }
@@ -63,51 +66,138 @@ function mash_cs_text( $html, $color = '#4B5563', $size = 15, $extra = array() )
 }
 
 function mash_cs_button( $text, $url, $variant = 'primary', $extra = array() ) {
-	$is_dark_hover = ( $variant === 'primary' || $variant === 'outline-light' );
 	$base = array(
-		'text'                       => $text,
-		'link'                       => array( 'url' => $url, 'is_external' => '', 'nofollow' => '', 'custom_attributes' => '' ),
-		'typography_typography'      => 'custom',
-		'typography_font_family'     => 'Poppins',
-		'typography_font_size'       => array( 'unit' => 'px', 'size' => 14, 'sizes' => array() ),
-		'typography_font_weight'     => '600',
-		'border_radius'              => array( 'unit' => 'px', 'top' => '0', 'right' => '0', 'bottom' => '0', 'left' => '0', 'isLinked' => true ),
-		'text_padding'               => array( 'unit' => 'px', 'top' => '14', 'right' => '26', 'bottom' => '14', 'left' => '26', 'isLinked' => false ),
-		'button_text_color'          => '#FFFFFF',
-		'background_color'           => ( $variant === 'outline-light' ) ? 'rgba(255,255,255,0)' : '#007BFF',
-		'button_background_hover_color' => ( $variant === 'primary' ) ? '#0C0C0C' : '#007BFF',
-		'hover_color'                => '#FFFFFF',
+		'text'                          => $text,
+		'link'                          => array( 'url' => $url, 'is_external' => '', 'nofollow' => '', 'custom_attributes' => '' ),
+		'typography_typography'         => 'custom',
+		'typography_font_family'        => 'Poppins',
+		'typography_font_size'          => array( 'unit' => 'px', 'size' => 14, 'sizes' => array() ),
+		'typography_font_weight'        => '600',
+		'border_radius'                 => array( 'unit' => 'px', 'top' => '0', 'right' => '0', 'bottom' => '0', 'left' => '0', 'isLinked' => true ),
+		'text_padding'                  => array( 'unit' => 'px', 'top' => '14', 'right' => '26', 'bottom' => '14', 'left' => '26', 'isLinked' => false ),
+		'button_text_color'             => '#FFFFFF',
+		'background_color'              => '#007BFF',
+		'button_background_hover_color' => '#0C0C0C',
+		'hover_color'                   => '#FFFFFF',
+		'hover_animation'               => 'grow',
+		'border_border'                 => 'solid',
+		'border_width'                  => array( 'unit' => 'px', 'top' => '1', 'right' => '1', 'bottom' => '1', 'left' => '1', 'isLinked' => true ),
+		'border_color'                  => '#007BFF',
+		'button_hover_border_color'     => '#0C0C0C',
 	);
-	if ( $variant === 'outline-light' ) {
-		$base['border_border'] = 'solid';
-		$base['border_width']  = array( 'unit' => 'px', 'top' => '1', 'right' => '1', 'bottom' => '1', 'left' => '1', 'isLinked' => true );
-		$base['border_color']  = 'rgba(255,255,255,0.45)';
-		$base['button_hover_border_color'] = '#007BFF';
-	}
 	if ( $variant === 'primary-on-dark' ) {
-		$base['background_color'] = '#007BFF';
 		$base['button_background_hover_color'] = '#FFFFFF';
-		$base['hover_color'] = '#0C0C0C';
-	}
-	if ( $is_dark_hover && $variant === 'primary' ) {
-		$base['border_border'] = 'solid';
-		$base['border_width']  = array( 'unit' => 'px', 'top' => '1', 'right' => '1', 'bottom' => '1', 'left' => '1', 'isLinked' => true );
-		$base['border_color']  = '#007BFF';
-		$base['button_hover_border_color'] = '#0C0C0C';
+		$base['hover_color']                   = '#0C0C0C';
+		$base['button_hover_border_color']     = '#FFFFFF';
 	}
 	return mash_cs_widget( 'button', array_merge( $base, $extra ) );
 }
 
-function mash_cs_band( $bg, $inner_elements, $padding_y = 80, $css_classes = '', $bg_image = array() ) {
+function mash_cs_eyebrow( $label, $on_dark = false ) {
+	$color = $on_dark ? '#66B2FF' : '#007BFF';
+	return mash_cs_container( array(
+		'content_width'    => 'full',
+		'flex_direction'   => 'row',
+		'flex_align_items' => 'center',
+		'flex_wrap'        => 'nowrap',
+		'flex_gap'         => array( 'column' => '12', 'row' => '0', 'isLinked' => false, 'unit' => 'px', 'size' => 12 ),
+		'padding'          => array( 'unit' => 'px', 'top' => '0', 'right' => '0', 'bottom' => '0', 'left' => '0', 'isLinked' => true ),
+		'_is_inner'        => true,
+	), array(
+		mash_cs_widget( 'divider', array(
+			'text'                 => 'Divider',
+			'color'                => '#007BFF',
+			'weight'               => array( 'unit' => 'px', 'size' => 2, 'sizes' => array() ),
+			'width'                => array( 'unit' => 'px', 'size' => 36, 'sizes' => array() ),
+			'gap'                  => array( 'unit' => 'px', 'size' => 0, 'sizes' => array() ),
+			'_element_width'       => 'initial',
+			'_element_custom_width'=> array( 'unit' => 'px', 'size' => 36, 'sizes' => array() ),
+		) ),
+		mash_cs_heading( strtoupper( $label ), 'div', $color, 12, '600', array(
+			'typography_letter_spacing' => array( 'unit' => 'px', 'size' => 1.1, 'sizes' => array() ),
+			'typography_line_height'    => array( 'unit' => 'em', 'size' => 1.2, 'sizes' => array() ),
+			'_element_width'            => 'auto',
+		) ),
+	) );
+}
+
+function mash_cs_badge( $label, $on_dark = false ) {
+	return mash_cs_widget( 'heading', array(
+		'title'                     => strtoupper( $label ),
+		'header_size'               => 'div',
+		'title_color'               => $on_dark ? '#7CC0FF' : '#0056B3',
+		'typography_typography'     => 'custom',
+		'typography_font_family'    => 'Poppins',
+		'typography_font_size'      => array( 'unit' => 'px', 'size' => 11, 'sizes' => array() ),
+		'typography_font_weight'    => '600',
+		'typography_letter_spacing' => array( 'unit' => 'px', 'size' => 0.7, 'sizes' => array() ),
+		'typography_line_height'    => array( 'unit' => 'em', 'size' => 1.2, 'sizes' => array() ),
+		'_background_background'    => 'classic',
+		'_background_color'         => $on_dark ? 'rgba(0, 123, 255, 0.16)' : '#EBF5FF',
+		'_border_border'            => 'solid',
+		'_border_width'             => array( 'unit' => 'px', 'top' => '1', 'right' => '1', 'bottom' => '1', 'left' => '1', 'isLinked' => true ),
+		'_border_color'             => $on_dark ? 'rgba(0, 123, 255, 0.45)' : '#BFDBFE',
+		'_border_radius'            => array( 'unit' => 'px', 'top' => '0', 'right' => '0', 'bottom' => '0', 'left' => '0', 'isLinked' => true ),
+		'_padding'                  => array( 'unit' => 'px', 'top' => '6', 'right' => '12', 'bottom' => '6', 'left' => '12', 'isLinked' => false ),
+		'_element_width'            => 'auto',
+		'_flex_align_self'          => 'flex-start',
+	) );
+}
+
+function mash_cs_grid( $cols_desktop, $cols_tablet, $cols_mobile, $gap, $elements ) {
+	return mash_cs_container( array(
+		'content_width'        => 'full',
+		'container_type'       => 'grid',
+		'grid_columns_grid'    => array( 'unit' => 'fr', 'size' => $cols_desktop ),
+		'grid_columns_grid_tablet' => array( 'unit' => 'fr', 'size' => $cols_tablet ),
+		'grid_columns_grid_mobile' => array( 'unit' => 'fr', 'size' => $cols_mobile ),
+		'grid_rows_grid'       => array( 'unit' => 'fr', 'size' => 1 ),
+		'grid_gaps'            => array( 'column' => (string) $gap, 'row' => (string) $gap, 'isLinked' => true, 'unit' => 'px' ),
+		'grid_justify_items'   => 'stretch',
+		'grid_align_items'     => 'stretch',
+		'padding'              => array( 'unit' => 'px', 'top' => '0', 'right' => '0', 'bottom' => '0', 'left' => '0', 'isLinked' => true ),
+		'_is_inner'            => true,
+	), $elements );
+}
+
+function mash_cs_hover_card_settings( $bg, $border_top_w, $border_top_color, $border_side_color, $hover_border_color, $hover_bg, $shadow_color, $lift_px = -5, $pad = 30 ) {
+	return array(
+		'content_width'                 => 'full',
+		'flex_direction'                => 'column',
+		'flex_gap'                      => array( 'column' => '14', 'row' => '14', 'isLinked' => true, 'unit' => 'px', 'size' => 14 ),
+		'background_background'         => 'classic',
+		'background_color'              => $bg,
+		'background_hover_background'   => 'classic',
+		'background_hover_color'        => $hover_bg,
+		'background_hover_transition'   => array( 'unit' => 's', 'size' => 0.25, 'sizes' => array() ),
+		'border_border'                 => 'solid',
+		'border_width'                  => array( 'unit' => 'px', 'top' => (string) $border_top_w, 'right' => '1', 'bottom' => '1', 'left' => '1', 'isLinked' => false ),
+		'border_color'                  => $border_side_color,
+		'border_hover_border'           => 'solid',
+		'border_hover_width'            => array( 'unit' => 'px', 'top' => (string) $border_top_w, 'right' => '1', 'bottom' => '1', 'left' => '1', 'isLinked' => false ),
+		'border_hover_color'            => $hover_border_color,
+		'border_radius'                 => array( 'unit' => 'px', 'top' => '0', 'right' => '0', 'bottom' => '0', 'left' => '0', 'isLinked' => true ),
+		'box_shadow_hover_box_shadow_type' => 'yes',
+		'box_shadow_hover_box_shadow'   => array( 'horizontal' => 0, 'vertical' => 16, 'blur' => 36, 'spread' => 0, 'color' => $shadow_color ),
+		'padding'                       => array( 'unit' => 'px', 'top' => (string) $pad, 'right' => (string) $pad, 'bottom' => (string) $pad, 'left' => (string) $pad, 'isLinked' => true ),
+		'padding_mobile'                => array( 'unit' => 'px', 'top' => '22', 'right' => '20', 'bottom' => '22', 'left' => '20', 'isLinked' => false ),
+		'_transform_translate_popover_hover' => 'transform',
+		'_transform_translateY_effect_hover' => array( 'unit' => 'px', 'size' => $lift_px, 'sizes' => array() ),
+		'_transform_transition_hover'   => array( 'unit' => 'ms', 'size' => 250, 'sizes' => array() ),
+		'_is_inner'                     => true,
+	);
+}
+
+function mash_cs_band( $bg, $inner_elements, $padding_y = 80, $bg_image = array() ) {
 	$outer_settings = array(
-		'content_width'          => 'full',
-		'background_background'  => 'classic',
-		'background_color'       => $bg,
-		'padding'                => array( 'unit' => 'px', 'top' => (string) $padding_y, 'right' => '24', 'bottom' => (string) $padding_y, 'left' => '24', 'isLinked' => false ),
-		'padding_tablet'         => array( 'unit' => 'px', 'top' => '56', 'right' => '20', 'bottom' => '56', 'left' => '20', 'isLinked' => false ),
-		'padding_mobile'         => array( 'unit' => 'px', 'top' => '44', 'right' => '16', 'bottom' => '44', 'left' => '16', 'isLinked' => false ),
-		'flex_direction'         => 'column',
-		'flex_align_items'       => 'center',
+		'content_width'         => 'full',
+		'background_background' => 'classic',
+		'background_color'      => $bg,
+		'padding'               => array( 'unit' => 'px', 'top' => (string) $padding_y, 'right' => '24', 'bottom' => (string) $padding_y, 'left' => '24', 'isLinked' => false ),
+		'padding_tablet'        => array( 'unit' => 'px', 'top' => '56', 'right' => '20', 'bottom' => '56', 'left' => '20', 'isLinked' => false ),
+		'padding_mobile'        => array( 'unit' => 'px', 'top' => '44', 'right' => '16', 'bottom' => '44', 'left' => '16', 'isLinked' => false ),
+		'flex_direction'        => 'column',
+		'flex_align_items'      => 'center',
 	);
 	if ( ! empty( $bg_image['url'] ) ) {
 		$outer_settings['background_image'] = array(
@@ -117,88 +207,26 @@ function mash_cs_band( $bg, $inner_elements, $padding_y = 80, $css_classes = '',
 			'alt'    => isset( $bg_image['alt'] ) ? $bg_image['alt'] : '',
 			'source' => 'library',
 		);
-		$outer_settings['background_position'] = 'center center';
-		$outer_settings['background_repeat']   = 'no-repeat';
-		$outer_settings['background_size']     = 'cover';
+		$outer_settings['background_position']               = 'center center';
+		$outer_settings['background_repeat']                 = 'no-repeat';
+		$outer_settings['background_size']                   = 'cover';
 		$outer_settings['background_overlay_background']     = 'gradient';
 		$outer_settings['background_overlay_color']          = 'rgba(12, 12, 12, 0.90)';
-		$outer_settings['background_overlay_color_b']        = 'rgba(12, 12, 12, 0.48)';
+		$outer_settings['background_overlay_color_b']        = 'rgba(12, 12, 12, 0.44)';
 		$outer_settings['background_overlay_color_stop']     = array( 'unit' => '%', 'size' => 15, 'sizes' => array() );
 		$outer_settings['background_overlay_color_b_stop']   = array( 'unit' => '%', 'size' => 100, 'sizes' => array() );
 		$outer_settings['background_overlay_gradient_angle'] = array( 'unit' => 'deg', 'size' => 95, 'sizes' => array() );
 		$outer_settings['background_overlay_opacity']        = array( 'unit' => 'px', 'size' => 1, 'sizes' => array() );
 	}
-	if ( $css_classes ) {
-		$outer_settings['css_classes'] = $css_classes;
-	}
 	$inner = mash_cs_container( array(
 		'content_width'  => 'boxed',
 		'boxed_width'    => array( 'unit' => 'px', 'size' => 1200, 'sizes' => array() ),
 		'flex_direction' => 'column',
-		'flex_gap'       => array( 'column' => '20', 'row' => '20', 'isLinked' => true, 'unit' => 'px', 'size' => 20 ),
+		'flex_gap'       => array( 'column' => '22', 'row' => '22', 'isLinked' => true, 'unit' => 'px', 'size' => 22 ),
 		'padding'        => array( 'unit' => 'px', 'top' => '0', 'right' => '0', 'bottom' => '0', 'left' => '0', 'isLinked' => true ),
 		'_is_inner'      => true,
 	), $inner_elements );
 	return mash_cs_container( $outer_settings, array( $inner ) );
-}
-
-function mash_cs_eyebrow( $label, $on_dark = false ) {
-	$color = $on_dark ? '#66B2FF' : '#007BFF';
-	return mash_cs_widget( 'html', array(
-		'html' => '<div class="mash-cs-eyebrow" style="color:' . esc_attr( $color ) . ';"><span></span>' . esc_html( $label ) . '</div>',
-	) );
-}
-
-function mash_cs_shared_css() {
-	return '<style id="mash-cs-styles">
-.mash-cs-eyebrow{display:flex;align-items:center;gap:12px;font-family:"Poppins",sans-serif;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin:0;}
-.mash-cs-eyebrow span{display:inline-block;width:36px;height:2px;background:#007BFF;flex-shrink:0;}
-.mash-cs-breadcrumb{font-family:"Poppins",sans-serif;font-size:13px;color:#9CA3AF;margin:0 0 6px;}
-.mash-cs-breadcrumb a{color:#66B2FF;text-decoration:none;}
-.mash-cs-breadcrumb a:hover{color:#FFFFFF;text-decoration:underline;}
-.mash-cs-badge{display:inline-block;align-self:flex-start;font-family:"Poppins",sans-serif;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;background:#EBF5FF;color:#0056B3;border:1px solid #BFDBFE;border-radius:0;}
-.mash-cs-badge--dark{background:rgba(0,123,255,0.16);color:#7CC0FF;border-color:rgba(0,123,255,0.45);}
-.mash-cs-grid-2,.mash-cs-grid-2 > .e-con-inner{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:28px !important;width:100% !important;max-width:100% !important;}
-.mash-cs-grid-3,.mash-cs-grid-3 > .e-con-inner{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:24px !important;width:100% !important;max-width:100% !important;}
-.mash-cs-grid-2 > .e-con-inner > .e-con,.mash-cs-grid-2 > .e-con,.mash-cs-grid-3 > .e-con-inner > .e-con,.mash-cs-grid-3 > .e-con{width:100% !important;max-width:100% !important;min-width:0 !important;}
-.mash-cs-kpi-grid{display:grid !important;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:16px;width:100%;}
-.mash-cs-card{background:#FFFFFF;border:1px solid #E5E7EB;border-top:3px solid #0C0C0C;border-radius:0;padding:32px;display:flex !important;flex-direction:column !important;height:100% !important;width:100% !important;max-width:100% !important;min-width:0 !important;box-sizing:border-box;transition:border-color .22s ease,box-shadow .22s ease,transform .22s ease;}
-.mash-cs-card:hover{border-top-color:#007BFF;box-shadow:0 14px 34px rgba(12,12,12,0.08);transform:translateY(-3px);}
-.mash-cs-card-footer{margin-top:auto !important;padding-top:16px;}
-.mash-cs-stat-header{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid #E5E7EB;padding-bottom:16px;margin-bottom:4px;font-family:"Poppins",sans-serif;}
-.mash-cs-stat-num{font-size:34px;font-weight:700;color:#007BFF;line-height:1;}
-.mash-cs-stat-idx{font-size:12px;font-weight:600;color:#9CA3AF;letter-spacing:.08em;}
-.mash-cs-chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px;}
-.mash-cs-chip{font-family:"Poppins",sans-serif;font-size:12px;font-weight:600;color:#0C0C0C;background:#F3F4F6;border:1px solid #E5E7EB;padding:6px 10px;border-radius:0;line-height:1.3;}
-.mash-cs-kpi-card{background:#141418;border:1px solid rgba(255,255,255,0.12);border-top:3px solid #007BFF;padding:22px 20px;border-radius:0;display:flex;flex-direction:column;gap:6px;height:100%;}
-.mash-cs-kpi-val{font-family:"Poppins",sans-serif;font-size:28px;font-weight:700;color:#FFFFFF;line-height:1.15;}
-.mash-cs-kpi-lbl{font-family:"Poppins",sans-serif;font-size:13px;font-weight:400;color:#D1D5DB;line-height:1.4;}
-.mash-cs-challenge-card{background:#FFFFFF;border:1px solid #E5E7EB;padding:28px;border-radius:0;height:100%;display:flex !important;flex-direction:column;gap:10px;}
-.mash-cs-num{font-family:"Poppins",sans-serif;font-size:12px;font-weight:700;color:#007BFF;letter-spacing:.1em;}
-.mash-cs-solution-card{background:#FFFFFF;border:1px solid #E5E7EB;border-left:4px solid #007BFF;padding:26px 28px;border-radius:0;display:flex !important;flex-direction:column;gap:10px;}
-.mash-cs-solution-card ul,.mash-cs-result-card ul{margin:0;padding-left:18px;font-family:"Poppins",sans-serif;font-size:15px;line-height:1.65;}
-.mash-cs-solution-card ul{color:#4B5563;}
-.mash-cs-solution-card ul ul{margin-top:6px;padding-left:18px;font-size:14px;}
-.mash-cs-solution-card li,.mash-cs-result-card li{margin-bottom:6px;}
-.mash-cs-solution-card li:last-child,.mash-cs-result-card li:last-child{margin-bottom:0;}
-.mash-cs-result-card{background:#141418;border:1px solid rgba(255,255,255,0.12);padding:26px;border-radius:0;height:100%;display:flex !important;flex-direction:column;gap:10px;}
-.mash-cs-result-card ul{color:#D1D5DB;}
-.mash-cs-takeaway{background:#141418;border:1px solid rgba(255,255,255,0.12);border-left:4px solid #007BFF;padding:24px 28px;font-family:"Poppins",sans-serif;font-size:16px;font-weight:500;color:#F3F4F6;line-height:1.65;margin-top:8px;}
-.mash-cs-back-link{font-family:"Poppins",sans-serif;font-size:14px;font-weight:600;color:#007BFF;text-decoration:none;display:inline-flex;align-items:center;gap:6px;}
-.mash-cs-back-link:hover{color:#0C0C0C;text-decoration:underline;}
-.mash-cs-more-card{background:#F8F9FB;border:1px solid #E5E7EB;padding:24px;border-radius:0;display:flex;flex-direction:column;gap:10px;height:100%;transition:border-color .2s ease;}
-.mash-cs-more-card:hover{border-color:#007BFF;}
-.mash-cs-more-link{margin-top:auto;font-family:"Poppins",sans-serif;font-size:13px;font-weight:600;color:#007BFF;text-decoration:none;}
-.mash-cs-more-link:hover{color:#0C0C0C;}
-@media (max-width:1024px){
-  .mash-cs-grid-3,.mash-cs-grid-3 > .e-con-inner{grid-template-columns:repeat(2,minmax(0,1fr)) !important;}
-}
-@media (max-width:767px){
-  .mash-cs-grid-2,.mash-cs-grid-2 > .e-con-inner,.mash-cs-grid-3,.mash-cs-grid-3 > .e-con-inner{grid-template-columns:minmax(0,1fr) !important;}
-  .mash-cs-card,.mash-cs-challenge-card,.mash-cs-solution-card,.mash-cs-result-card{padding:22px;}
-  .mash-cs-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
-}
-</style>';
 }
 
 function mash_cs_cta_band() {
@@ -209,7 +237,7 @@ function mash_cs_cta_band() {
 			'typography_font_size_mobile' => array( 'unit' => 'px', 'size' => 26, 'sizes' => array() ),
 		) ),
 		mash_cs_text( '<p>Tell us about your goals, audience, and market. Our team will build an integrated marketing plan focused on measurable outcomes.</p>', '#D1D5DB', 16, array(
-			'_element_width' => 'initial',
+			'_element_width'        => 'initial',
 			'_element_custom_width' => array( 'unit' => 'px', 'size' => 680, 'sizes' => array() ),
 		) ),
 		mash_cs_button( 'Book a Consultation', home_url( '/contact-us/' ), 'primary-on-dark' ),
@@ -217,7 +245,7 @@ function mash_cs_cta_band() {
 }
 
 function mash_cs_upsert_page( $slug, $title, $parent_id, $elementor_data, $seo_title, $seo_desc, $seo_kw, $schema ) {
-	$path = $parent_id ? get_post_field( 'post_name', $parent_id ) . '/' . $slug : $slug;
+	$path     = $parent_id ? get_post_field( 'post_name', $parent_id ) . '/' . $slug : $slug;
 	$existing = get_page_by_path( $path, OBJECT, 'page' );
 
 	$postarr = array(
@@ -230,10 +258,10 @@ function mash_cs_upsert_page( $slug, $title, $parent_id, $elementor_data, $seo_t
 	);
 	if ( $existing ) {
 		$postarr['ID'] = $existing->ID;
-		$pid = wp_update_post( $postarr, true );
-		$action = 'UPDATED';
+		$pid           = wp_update_post( $postarr, true );
+		$action        = 'UPDATED';
 	} else {
-		$pid = wp_insert_post( $postarr, true );
+		$pid    = wp_insert_post( $postarr, true );
 		$action = 'CREATED';
 	}
 	if ( is_wp_error( $pid ) ) {
@@ -258,7 +286,7 @@ function mash_cs_upsert_page( $slug, $title, $parent_id, $elementor_data, $seo_t
 	update_post_meta( $pid, 'rank_math_focus_keyword', $seo_kw );
 	update_post_meta( $pid, '_mash_custom_schema', wp_slash( wp_json_encode( $schema ) ) );
 
-	echo "$action PID=$pid SLUG=/$path/ TITLE=$title\n";
+	echo "$action PID=$pid SLUG=/$path/\n";
 	return (int) $pid;
 }
 
@@ -291,33 +319,14 @@ $case_studies = array(
 			array( 'Fragmented Lead Management Processes', 'Lack of standardization led to inefficiencies in capturing, cleaning, and consolidating leads, negatively impacting customer experience and sales conversion.' ),
 		),
 		'solutions'  => array(
-			array(
-				'title' => '1. Lead Handling Optimization',
-				'items' => array(
-					'Created a streamlined framework for lead capture and processing.',
-					'Ensured seamless CRM integration across digital platforms to improve efficiency.',
-				),
-			),
-			array(
-				'title' => '2. Digital Marketing Campaign Overhaul',
-				'items' => array(
-					'Enhanced SEO and SEM strategies to boost visibility and engagement.',
-					'Refined targeting, messaging, and UX design to improve conversion rates by 25%.',
-					'Leveraged advanced segmentation techniques for personalized customer journeys.',
-				),
-			),
-			array(
-				'title' => '3. Event-Specific Lead Management Strategy',
-				'items' => array(
-					'Developed a tailored approach for event leads, including:<ul><li><strong>Pre-event engagement tactics</strong> to build anticipation.</li><li><strong>Real-time lead tracking</strong> during events.</li><li>Personalized post-event follow-ups, thank-you emails, and nurturing sequences.</li></ul>',
-					'Assigned dedicated sales representatives to ensure prompt follow-ups, increasing event lead conversions by 20%.',
-				),
-			),
+			array( '1. Lead Handling Optimization', '<ul><li>Created a streamlined framework for lead capture and processing.</li><li>Ensured seamless CRM integration across digital platforms to improve efficiency.</li></ul>' ),
+			array( '2. Digital Marketing Campaign Overhaul', '<ul><li>Enhanced SEO and SEM strategies to boost visibility and engagement.</li><li>Refined targeting, messaging, and UX design to improve conversion rates by 25%.</li><li>Leveraged advanced segmentation techniques for personalized customer journeys.</li></ul>' ),
+			array( '3. Event-Specific Lead Management Strategy', '<ul><li>Developed a tailored approach for event leads, including:<ul><li><strong>Pre-event engagement tactics</strong> to build anticipation.</li><li><strong>Real-time lead tracking</strong> during events.</li><li>Personalized post-event follow-ups, thank-you emails, and nurturing sequences.</li></ul></li><li>Assigned dedicated sales representatives to ensure prompt follow-ups, increasing event lead conversions by 20%.</li></ul>' ),
 		),
 		'results'    => array(
-			array( 'Digital Performance Gains', array( '30% increase in website traffic.', '20% growth in social media reach.' ) ),
-			array( 'Enhanced Lead Metrics', array( '10% rise in lead acquisition.', 'Improved lead quality and significant ROI enhancements.' ) ),
-			array( 'Event Success', array( 'Streamlined processes and personalized outreach drove a 20% boost in event-related conversions.' ) ),
+			array( 'Digital Performance Gains', '<ul><li>30% increase in website traffic.</li><li>20% growth in social media reach.</li></ul>' ),
+			array( 'Enhanced Lead Metrics', '<ul><li>10% rise in lead acquisition.</li><li>Improved lead quality and significant ROI enhancements.</li></ul>' ),
+			array( 'Event Success', '<ul><li>Streamlined processes and personalized outreach drove a 20% boost in event-related conversions.</li></ul>' ),
 		),
 		'takeaway'   => 'This structured approach not only optimized ROI but also established scalable best practices for future campaigns and events.',
 		'seo_title'  => 'Lead Management & ROI Case Study | Mash Marketers',
@@ -345,53 +354,18 @@ $case_studies = array(
 			array( 'Resource Constraints', 'Leveraging limited budget and personnel for maximum market visibility and growth.' ),
 		),
 		'solutions'  => array(
-			array(
-				'title' => '1. Go-To-Market Strategy',
-				'items' => array(
-					'Developed and executed a comprehensive strategy incorporating:<ul><li><strong>Social media paid campaigns</strong> to drive immediate visibility.</li><li><strong>Google AdWords bidding</strong> to enhance search-based lead capture.</li><li>Industry-focused promotions targeting <strong>relevant groups and media outlets</strong> for credibility and reach.</li></ul>',
-				),
-			),
-			array(
-				'title' => '2. Inbound and Outbound Marketing',
-				'items' => array(
-					'Deployed a mix of growth hacking initiatives, including:<ul><li><strong>Events, webinars, podcasts, videos, blogs, and email campaigns</strong> to nurture leads.</li><li><strong>PPC campaigns</strong> on platforms like Bing and Google to boost engagement.</li></ul>',
-				),
-			),
-			array(
-				'title' => '3. Strategic Partnership Development',
-				'items' => array(
-					'Built partnerships with incubators, accelerators, and developer communities, expanding market reach and ecosystem influence.',
-				),
-			),
-			array(
-				'title' => '4. SEO Strategy',
-				'items' => array(
-					'Enhanced organic visibility by:<ul><li>Conducting <strong>keyword research</strong> to identify strategic content opportunities.</li><li>Resolving <strong>technical SEO issues</strong> to boost search engine rankings.</li></ul>',
-				),
-			),
-			array(
-				'title' => '5. Collaboration with CRM & Sales Teams',
-				'items' => array(
-					'Partnered on <strong>Account-Based Marketing (ABM)</strong> campaigns, optimizing conversion points and improving lead quality and conversion rates.',
-				),
-			),
-			array(
-				'title' => '6. Marketing Automation and Data Analytics',
-				'items' => array(
-					'Integrated advanced tools to streamline marketing efforts, analyze campaign performance, and improve reporting.',
-				),
-			),
-			array(
-				'title' => '7. Team Structuring and Mentorship',
-				'items' => array(
-					'Structured and mentored the in-house marketing team, enhancing workflows, budget management, and overall productivity.',
-				),
-			),
+			array( '1. Go-To-Market Strategy', '<ul><li>Developed and executed a comprehensive strategy incorporating:<ul><li><strong>Social media paid campaigns</strong> to drive immediate visibility.</li><li><strong>Google AdWords bidding</strong> to enhance search-based lead capture.</li><li>Industry-focused promotions targeting <strong>relevant groups and media outlets</strong> for credibility and reach.</li></ul></li></ul>' ),
+			array( '2. Inbound and Outbound Marketing', '<ul><li>Deployed a mix of growth hacking initiatives, including:<ul><li><strong>Events, webinars, podcasts, videos, blogs, and email campaigns</strong> to nurture leads.</li><li><strong>PPC campaigns</strong> on platforms like Bing and Google to boost engagement.</li></ul></li></ul>' ),
+			array( '3. Strategic Partnership Development', '<ul><li>Built partnerships with incubators, accelerators, and developer communities, expanding market reach and ecosystem influence.</li></ul>' ),
+			array( '4. SEO Strategy', '<ul><li>Enhanced organic visibility by:<ul><li>Conducting <strong>keyword research</strong> to identify strategic content opportunities.</li><li>Resolving <strong>technical SEO issues</strong> to boost search engine rankings.</li></ul></li></ul>' ),
+			array( '5. Collaboration with CRM & Sales Teams', '<ul><li>Partnered on <strong>Account-Based Marketing (ABM)</strong> campaigns, optimizing conversion points and improving lead quality and conversion rates.</li></ul>' ),
+			array( '6. Marketing Automation and Data Analytics', '<ul><li>Integrated advanced tools to streamline marketing efforts, analyze campaign performance, and improve reporting.</li></ul>' ),
+			array( '7. Team Structuring and Mentorship', '<ul><li>Structured and mentored the in-house marketing team, enhancing workflows, budget management, and overall productivity.</li></ul>' ),
 		),
 		'results'    => array(
-			array( 'Rapid Market Penetration', array( 'Established a strong market presence, achieving brand recognition and user acquisition in record time.' ) ),
-			array( 'Growth in User Base', array( 'Significant user base growth within the initial months post-launch.' ) ),
-			array( 'Cost Optimization', array( 'Optimized customer acquisition costs while maintaining high ROI.' ) ),
+			array( 'Rapid Market Penetration', '<ul><li>Established a strong market presence, achieving brand recognition and user acquisition in record time.</li></ul>' ),
+			array( 'Growth in User Base', '<ul><li>Significant user base growth within the initial months post-launch.</li></ul>' ),
+			array( 'Cost Optimization', '<ul><li>Optimized customer acquisition costs while maintaining high ROI.</li></ul>' ),
 		),
 		'takeaway'   => 'This comprehensive approach empowered MSG91.com to navigate a competitive landscape, achieve scalable growth, and position itself as a key player in the messaging industry.',
 		'seo_title'  => 'MSG91 Market Entry Case Study | Mash Marketers',
@@ -422,43 +396,17 @@ $case_studies = array(
 			array( 'Mismatched Target Personas', 'Initial marketing efforts revealed a gap between segmented personas and target audience expectations. For example, chefs\' fees were often too high for users/clients to afford, or users\' budgets were mismatched with available offerings, resulting in low conversion rates.' ),
 		),
 		'solutions'  => array(
-			array(
-				'title' => '1. App Launch and Marketing Strategy',
-				'items' => array(
-					'Led a dynamic digital marketing campaign that resulted in <strong>1,000+ downloads</strong> within the first three months post-launch.',
-				),
-			),
-			array(
-				'title' => '2. Persona Refinement and Alignment',
-				'items' => array(
-					'Conducted in-depth market research to redefine target personas, ensuring better alignment between user expectations and service providers.',
-					'Adjusted marketing messaging and segmentation strategies to improve conversion rates by <strong>30%</strong>.',
-				),
-			),
-			array(
-				'title' => '3. Product Testing and Development',
-				'items' => array(
-					'Employed <strong>A/B testing</strong> and iterative product enhancements, improving user retention rates by <strong>40%</strong>.',
-				),
-			),
-			array(
-				'title' => '4. Ongoing Engagement and Brand Building',
-				'items' => array(
-					'Developed and executed <strong>monthly marketing plans</strong>, achieving:<ul><li><strong>35% increase</strong> in app engagement.</li><li><strong>60% growth</strong> in brand awareness.</li><li><strong>45% rise</strong> in user interaction through targeted social media and content marketing campaigns.</li></ul>',
-				),
-			),
-			array(
-				'title' => '5. Competitive Analysis and Strategic Insights',
-				'items' => array(
-					'Conducted in-depth competitive research to derive actionable insights, refining and optimizing marketing strategies for sustained growth.',
-				),
-			),
+			array( '1. App Launch and Marketing Strategy', '<ul><li>Led a dynamic digital marketing campaign that resulted in <strong>1,000+ downloads</strong> within the first three months post-launch.</li></ul>' ),
+			array( '2. Persona Refinement and Alignment', '<ul><li>Conducted in-depth market research to redefine target personas, ensuring better alignment between user expectations and service providers.</li><li>Adjusted marketing messaging and segmentation strategies to improve conversion rates by <strong>30%</strong>.</li></ul>' ),
+			array( '3. Product Testing and Development', '<ul><li>Employed <strong>A/B testing</strong> and iterative product enhancements, improving user retention rates by <strong>40%</strong>.</li></ul>' ),
+			array( '4. Ongoing Engagement and Brand Building', '<ul><li>Developed and executed <strong>monthly marketing plans</strong>, achieving:<ul><li><strong>35% increase</strong> in app engagement.</li><li><strong>60% growth</strong> in brand awareness.</li><li><strong>45% rise</strong> in user interaction through targeted social media and content marketing campaigns.</li></ul></li></ul>' ),
+			array( '5. Competitive Analysis and Strategic Insights', '<ul><li>Conducted in-depth competitive research to derive actionable insights, refining and optimizing marketing strategies for sustained growth.</li></ul>' ),
 		),
 		'results'    => array(
-			array( 'Successful Launch', array( 'Achieved an impressive user download rate, solidifying the app\'s presence in the market.' ) ),
-			array( 'Improved Persona-Target Match', array( 'Addressed mismatched pricing and budget expectations, leading to higher client satisfaction and stronger conversions.' ) ),
-			array( 'Enhanced Engagement and Retention', array( 'Improved retention metrics and established the app as a credible competitor in the digital landscape.' ) ),
-			array( 'Increased Brand Recognition', array( 'Boosted brand visibility and user interaction, driving long-term growth and loyalty.' ) ),
+			array( 'Successful Launch', '<ul><li>Achieved an impressive user download rate, solidifying the app\'s presence in the market.</li></ul>' ),
+			array( 'Improved Persona-Target Match', '<ul><li>Addressed mismatched pricing and budget expectations, leading to higher client satisfaction and stronger conversions.</li></ul>' ),
+			array( 'Enhanced Engagement and Retention', '<ul><li>Improved retention metrics and established the app as a credible competitor in the digital landscape.</li></ul>' ),
+			array( 'Increased Brand Recognition', '<ul><li>Boosted brand visibility and user interaction, driving long-term growth and loyalty.</li></ul>' ),
 		),
 		'takeaway'   => 'This case study highlights the importance of a well-coordinated launch strategy, refined persona alignment, and iterative development in addressing market gaps and achieving sustained growth.',
 		'seo_title'  => 'Mobile App Launch & Scaling Case Study | Mash Marketers',
@@ -487,31 +435,14 @@ $case_studies = array(
 			array( 'Fragmented Creative Review and Approval Processes', 'Disjointed workflows between internal teams and external vendors caused delays due to inefficient review and feedback cycles, inconsistent messaging across social media, email, and traditional advertising, plus increased project costs and missed deadlines.' ),
 		),
 		'solutions'  => array(
-			array(
-				'title' => '1. Marketing Process Overhaul',
-				'items' => array(
-					'Developed and implemented a comprehensive strategy, including:<ul><li><strong>Standardized creative briefs, media plans, and traffic sheets</strong> to improve cross-functional collaboration.</li><li>Streamlined operations, reducing campaign delivery time by <strong>25%</strong> and enhancing project completion rates.</li></ul>',
-				),
-			),
-			array(
-				'title' => '2. Compliance and Risk Management Improvements',
-				'items' => array(
-					'Enhanced compliance processes to mitigate risks effectively.',
-					'Achieved zero compliance issues, reducing marketing costs significantly.',
-				),
-			),
-			array(
-				'title' => '3. Vendor and Agency Management',
-				'items' => array(
-					'Centralized workflows and standardized approval processes using:<ul><li><strong>Unified brief templates</strong> for vendors and agencies.</li><li>Clear communication protocols to align cross-channel campaigns.</li></ul>',
-					'Reduced project turnaround times and optimized resource allocation, driving a measurable increase in ROI.',
-				),
-			),
+			array( '1. Marketing Process Overhaul', '<ul><li>Developed and implemented a comprehensive strategy, including:<ul><li><strong>Standardized creative briefs, media plans, and traffic sheets</strong> to improve cross-functional collaboration.</li><li>Streamlined operations, reducing campaign delivery time by <strong>25%</strong> and enhancing project completion rates.</li></ul></li></ul>' ),
+			array( '2. Compliance and Risk Management Improvements', '<ul><li>Enhanced compliance processes to mitigate risks effectively.</li><li>Achieved zero compliance issues, reducing marketing costs significantly.</li></ul>' ),
+			array( '3. Vendor and Agency Management', '<ul><li>Centralized workflows and standardized approval processes using:<ul><li><strong>Unified brief templates</strong> for vendors and agencies.</li><li>Clear communication protocols to align cross-channel campaigns.</li></ul></li><li>Reduced project turnaround times and optimized resource allocation, driving a measurable increase in ROI.</li></ul>' ),
 		),
 		'results'    => array(
-			array( 'Improved Efficiency', array( 'Reduced campaign delivery times by 25%, increasing project completion rates.' ) ),
-			array( 'Cost Savings', array( 'Achieved a 15% reduction in marketing costs while maintaining compliance and mitigating risks.' ) ),
-			array( 'Enhanced Vendor and Agency Collaboration', array( 'Streamlined processes improved alignment across campaigns, boosting overall marketing effectiveness and ROI.' ) ),
+			array( 'Improved Efficiency', '<ul><li>Reduced campaign delivery times by 25%, increasing project completion rates.</li></ul>' ),
+			array( 'Cost Savings', '<ul><li>Achieved a 15% reduction in marketing costs while maintaining compliance and mitigating risks.</li></ul>' ),
+			array( 'Enhanced Vendor and Agency Collaboration', '<ul><li>Streamlined processes improved alignment across campaigns, boosting overall marketing effectiveness and ROI.</li></ul>' ),
 		),
 		'takeaway'   => 'These targeted organizational changes transformed the financial service provider\'s marketing operations, aligning brand messaging, improving compliance, and optimizing resource allocation. The result was a more agile, cost-effective, and efficient marketing strategy, essential for thriving in a highly regulated industry.',
 		'seo_title'  => 'Financial Services Marketing Ops Case Study | Mash Marketers',
@@ -521,47 +452,96 @@ $case_studies = array(
 );
 
 // =========================================================================
-// 1. BUILD MAIN HUB PAGE (/case-studies/)
+// 1. BUILD MAIN HUB PAGE (/case-studies/) — 100% NATIVE ELEMENTOR
 // =========================================================================
 $cards_els = array();
 foreach ( $case_studies as $cs ) {
 	$url = home_url( '/case-studies/' . $cs['slug'] . '/' );
-	$chips_html = '<div class="mash-cs-chips">';
-	foreach ( $cs['chips'] as $chip ) {
-		$chips_html .= '<span class="mash-cs-chip">' . esc_html( $chip ) . '</span>';
-	}
-	$chips_html .= '</div>';
 
-	$cards_els[] = mash_cs_container( array(
-		'css_classes'    => 'mash-cs-card',
-		'flex_direction' => 'column',
-		'flex_gap'       => array( 'column' => '14', 'row' => '14', 'isLinked' => true, 'unit' => 'px', 'size' => 14 ),
-		'_is_inner'      => true,
+	// Native stat header row
+	$stat_row = mash_cs_container( array(
+		'content_width'       => 'full',
+		'flex_direction'      => 'row',
+		'flex_justify_content'=> 'space-between',
+		'flex_align_items'    => 'baseline',
+		'border_border'       => 'solid',
+		'border_width'        => array( 'unit' => 'px', 'top' => '0', 'right' => '0', 'bottom' => '1', 'left' => '0', 'isLinked' => false ),
+		'border_color'        => '#E5E7EB',
+		'padding'             => array( 'unit' => 'px', 'top' => '0', 'right' => '0', 'bottom' => '14', 'left' => '0', 'isLinked' => false ),
+		'_is_inner'           => true,
 	), array(
-		mash_cs_widget( 'html', array(
-			'html' => '<div class="mash-cs-stat-header"><div><span class="mash-cs-stat-num">' . esc_html( $cs['hero_stat'] ) . '</span> <span style="font-family:Poppins,sans-serif;font-size:13px;color:#6B7280;margin-left:6px;">' . esc_html( $cs['hero_label'] ) . '</span></div><span class="mash-cs-stat-idx">' . esc_html( $cs['index'] ) . '</span></div>',
-		) ),
-		mash_cs_widget( 'html', array(
-			'html' => '<span class="mash-cs-badge">' . esc_html( $cs['category'] ) . '</span>',
-		) ),
-		mash_cs_heading( $cs['title'], 'h2', '#0C0C0C', 21, '600', array(
-			'typography_line_height' => array( 'unit' => 'em', 'size' => 1.32, 'sizes' => array() ),
-		) ),
-		mash_cs_text( '<p>' . esc_html( $cs['summary'] ) . '</p>', '#4B5563', 14 ),
-		mash_cs_widget( 'html', array( 'html' => $chips_html ) ),
 		mash_cs_container( array(
-			'css_classes' => 'mash-cs-card-footer',
-			'padding'     => array( 'unit' => 'px', 'top' => '8', 'right' => '0', 'bottom' => '0', 'left' => '0', 'isLinked' => false ),
-			'_is_inner'   => true,
+			'content_width'    => 'auto',
+			'flex_direction'   => 'row',
+			'flex_align_items' => 'baseline',
+			'flex_gap'         => array( 'column' => '8', 'row' => '0', 'isLinked' => false, 'unit' => 'px', 'size' => 8 ),
+			'padding'          => array( 'unit' => 'px', 'top' => '0', 'right' => '0', 'bottom' => '0', 'left' => '0', 'isLinked' => true ),
+			'_is_inner'        => true,
 		), array(
-			mash_cs_button( 'View Case Study →', $url, 'primary' ),
+			mash_cs_heading( $cs['hero_stat'], 'div', '#007BFF', 34, '700', array( '_element_width' => 'auto', 'typography_line_height' => array( 'unit' => 'em', 'size' => 1, 'sizes' => array() ) ) ),
+			mash_cs_heading( $cs['hero_label'], 'div', '#6B7280', 13, '500', array( '_element_width' => 'auto' ) ),
+		) ),
+		mash_cs_heading( $cs['index'], 'div', '#9CA3AF', 12, '600', array( '_element_width' => 'auto', 'typography_letter_spacing' => array( 'unit' => 'px', 'size' => 1, 'sizes' => array() ) ) ),
+	) );
+
+	// Native KPI chips row
+	$chip_widgets = array();
+	foreach ( $cs['chips'] as $chip ) {
+		$chip_widgets[] = mash_cs_widget( 'heading', array(
+			'title'                  => $chip,
+			'header_size'            => 'div',
+			'title_color'            => '#0C0C0C',
+			'typography_typography'  => 'custom',
+			'typography_font_family' => 'Poppins',
+			'typography_font_size'   => array( 'unit' => 'px', 'size' => 12, 'sizes' => array() ),
+			'typography_font_weight' => '600',
+			'typography_line_height' => array( 'unit' => 'em', 'size' => 1.3, 'sizes' => array() ),
+			'_background_background' => 'classic',
+			'_background_color'      => '#F3F4F6',
+			'_border_border'         => 'solid',
+			'_border_width'          => array( 'unit' => 'px', 'top' => '1', 'right' => '1', 'bottom' => '1', 'left' => '1', 'isLinked' => true ),
+			'_border_color'          => '#E5E7EB',
+			'_padding'               => array( 'unit' => 'px', 'top' => '6', 'right' => '10', 'bottom' => '6', 'left' => '10', 'isLinked' => false ),
+			'_element_width'         => 'auto',
+		) );
+	}
+	$chips_row = mash_cs_container( array(
+		'content_width'  => 'full',
+		'flex_direction' => 'row',
+		'flex_wrap'      => 'wrap',
+		'flex_gap'       => array( 'column' => '8', 'row' => '8', 'isLinked' => true, 'unit' => 'px', 'size' => 8 ),
+		'padding'        => array( 'unit' => 'px', 'top' => '0', 'right' => '0', 'bottom' => '8', 'left' => '0', 'isLinked' => false ),
+		'_is_inner'      => true,
+	), $chip_widgets );
+
+	$card_settings = mash_cs_hover_card_settings( '#FFFFFF', 3, '#0C0C0C', '#E5E7EB', '#007BFF', '#FFFFFF', 'rgba(12, 12, 12, 0.12)', -6, 32 );
+	$card_settings['border_color'] = '#E5E7EB';
+	$card_settings['flex_justify_content'] = 'space-between';
+
+	$cards_els[] = mash_cs_container( $card_settings, array(
+		mash_cs_container( array(
+			'content_width'  => 'full',
+			'flex_direction' => 'column',
+			'flex_gap'       => array( 'column' => '14', 'row' => '14', 'isLinked' => true, 'unit' => 'px', 'size' => 14 ),
+			'padding'        => array( 'unit' => 'px', 'top' => '0', 'right' => '0', 'bottom' => '0', 'left' => '0', 'isLinked' => true ),
+			'_is_inner'      => true,
+		), array(
+			$stat_row,
+			mash_cs_badge( $cs['category'], false ),
+			mash_cs_heading( $cs['title'], 'h2', '#0C0C0C', 21, '600', array(
+				'typography_line_height' => array( 'unit' => 'em', 'size' => 1.32, 'sizes' => array() ),
+			) ),
+			mash_cs_text( '<p>' . esc_html( $cs['summary'] ) . '</p>', '#4B5563', 14 ),
+			$chips_row,
+		) ),
+		mash_cs_button( 'View Case Study →', $url, 'primary', array(
+			'_margin' => array( 'unit' => 'px', 'top' => '12', 'right' => '0', 'bottom' => '0', 'left' => '0', 'isLinked' => false ),
 		) ),
 	) );
 }
 
 $hub_elements = array(
 	mash_cs_band( '#0C0C0C', array(
-		mash_cs_widget( 'html', array( 'html' => mash_cs_shared_css() ) ),
 		mash_cs_eyebrow( 'Initiatives and Achievements', true ),
 		mash_cs_heading( 'Case Studies', 'h1', '#FFFFFF', 52, '700', array(
 			'typography_font_size_tablet' => array( 'unit' => 'px', 'size' => 42, 'sizes' => array() ),
@@ -574,12 +554,7 @@ $hub_elements = array(
 	), 88 ),
 	mash_cs_band( '#F8F9FB', array(
 		mash_cs_eyebrow( 'Selected Work', false ),
-		mash_cs_container( array(
-			'content_width' => 'full',
-			'css_classes'   => 'mash-cs-grid-2',
-			'padding'       => array( 'unit' => 'px', 'top' => '0', 'right' => '0', 'bottom' => '0', 'left' => '0', 'isLinked' => true ),
-			'_is_inner'     => true,
-		), $cards_els ),
+		mash_cs_grid( 2, 1, 1, 28, $cards_els ),
 	), 80 ),
 	mash_cs_cta_band(),
 );
@@ -602,10 +577,7 @@ $hub_schema = array(
 			'url'         => home_url( '/case-studies/' ),
 			'name'        => 'Case Studies | Mash Marketers',
 			'description' => 'Explore Mash Marketers case studies across digital marketing, go-to-market launches, mobile app scaling, and regulated marketing operations.',
-			'mainEntity'  => array(
-				'@type'           => 'ItemList',
-				'itemListElement' => $hub_items_ld,
-			),
+			'mainEntity'  => array( '@type' => 'ItemList', 'itemListElement' => $hub_items_ld ),
 		),
 	),
 );
@@ -622,10 +594,11 @@ $hub_id = mash_cs_upsert_page(
 );
 
 // =========================================================================
-// 2. BUILD 4 INDIVIDUAL CASE STUDY DETAIL PAGES
+// 2. LOOKUP MSG91 LOGO & 4 HERO BACKGROUND ATTACHMENTS
 // =========================================================================
+$msg91_logo_id  = 0;
 $msg91_logo_url = '';
-$msg91_att = get_posts( array(
+$msg91_att      = get_posts( array(
 	'post_type'      => 'attachment',
 	'posts_per_page' => 1,
 	'post_status'    => 'inherit',
@@ -634,7 +607,8 @@ $msg91_att = get_posts( array(
 	'meta_compare'   => 'LIKE',
 ) );
 if ( ! empty( $msg91_att ) ) {
-	$msg91_logo_url = wp_get_attachment_url( $msg91_att[0]->ID );
+	$msg91_logo_id  = $msg91_att[0]->ID;
+	$msg91_logo_url = wp_get_attachment_url( $msg91_logo_id );
 }
 echo "MSG91_LOGO_URL=$msg91_logo_url\n";
 
@@ -662,99 +636,113 @@ foreach ( $hero_bg_files as $slug_key => $base_name ) {
 			'url' => wp_get_attachment_url( $att[0]->ID ),
 			'alt' => get_post_meta( $att[0]->ID, '_wp_attachment_image_alt', true ),
 		);
-		echo "HERO_BG_MATCHED $slug_key => ID=" . $att[0]->ID . " URL=" . $hero_bg_map[ $slug_key ]['url'] . "\n";
-	} else {
-		echo "HERO_BG_MISSING $slug_key\n";
+		echo "HERO_BG_MATCHED $slug_key => ID=" . $att[0]->ID . "\n";
 	}
 }
 
+// =========================================================================
+// 3. BUILD 4 INDIVIDUAL DETAIL PAGES — 100% NATIVE ELEMENTOR
+// =========================================================================
 foreach ( $case_studies as $cs ) {
-	// KPI Strip HTML (inside clean Elementor band)
-	$kpi_html = '<div class="mash-cs-kpi-grid">';
+	// KPI Strip (native Elementor Grid + interactive hover lift)
+	$kpi_cards = array();
+	$kpi_count = count( $cs['kpis'] );
+	$kpi_cols  = ( $kpi_count >= 5 ) ? 5 : $kpi_count;
 	foreach ( $cs['kpis'] as $kpi ) {
-		$kpi_html .= '<div class="mash-cs-kpi-card"><div class="mash-cs-kpi-val">' . esc_html( $kpi[0] ) . '</div><div class="mash-cs-kpi-lbl">' . esc_html( $kpi[1] ) . '</div></div>';
+		$k_set = mash_cs_hover_card_settings( '#141418', 3, '#007BFF', 'rgba(255,255,255,0.12)', '#007BFF', '#1A1A22', 'rgba(0, 123, 255, 0.22)', -4, 22 );
+		$k_set['border_color'] = 'rgba(255,255,255,0.12)';
+		$k_set['flex_gap']     = array( 'column' => '6', 'row' => '6', 'isLinked' => true, 'unit' => 'px', 'size' => 6 );
+		$kpi_cards[] = mash_cs_container( $k_set, array(
+			mash_cs_heading( $kpi[0], 'div', '#FFFFFF', 28, '700', array( 'typography_line_height' => array( 'unit' => 'em', 'size' => 1.15, 'sizes' => array() ) ) ),
+			mash_cs_heading( $kpi[1], 'div', '#D1D5DB', 13, '400', array( 'typography_line_height' => array( 'unit' => 'em', 'size' => 1.4, 'sizes' => array() ) ) ),
+		) );
 	}
-	$kpi_html .= '</div>';
 
-	// Challenges grid
+	// Challenges (native 2-col Grid + hover lift)
 	$ch_cards = array();
 	foreach ( $cs['challenges'] as $ci => $ch ) {
 		$num = sprintf( '%02d', $ci + 1 );
-		$ch_cards[] = mash_cs_container( array(
-			'css_classes' => 'mash-cs-challenge-card',
-			'_is_inner'   => true,
-		), array(
-			mash_cs_widget( 'html', array( 'html' => '<div class="mash-cs-num">CHALLENGE ' . $num . '</div>' ) ),
+		$c_set = mash_cs_hover_card_settings( '#FFFFFF', 2, '#E5E7EB', '#E5E7EB', '#007BFF', '#FAFCFF', 'rgba(12, 12, 12, 0.09)', -4, 28 );
+		$ch_cards[] = mash_cs_container( $c_set, array(
+			mash_cs_heading( 'CHALLENGE ' . $num, 'div', '#007BFF', 12, '700', array( 'typography_letter_spacing' => array( 'unit' => 'px', 'size' => 1.2, 'sizes' => array() ) ) ),
 			mash_cs_heading( $ch[0], 'h3', '#0C0C0C', 19, '600' ),
 			mash_cs_text( '<p>' . esc_html( $ch[1] ) . '</p>', '#4B5563', 15 ),
 		) );
 	}
 
-	// Solutions list
+	// Solutions (native left-accent cards + hover tint & shadow)
 	$sol_cards = array();
 	foreach ( $cs['solutions'] as $sol ) {
-		$ul = '<ul>';
-		foreach ( $sol['items'] as $li ) {
-			$ul .= '<li>' . $li . '</li>';
-		}
-		$ul .= '</ul>';
-		$sol_cards[] = mash_cs_container( array(
-			'css_classes' => 'mash-cs-solution-card',
-			'_is_inner'   => true,
-		), array(
-			mash_cs_heading( $sol['title'], 'h3', '#0C0C0C', 19, '600' ),
-			mash_cs_widget( 'html', array( 'html' => $ul ) ),
+		$s_set = mash_cs_hover_card_settings( '#FFFFFF', 1, '#E5E7EB', '#E5E7EB', '#007BFF', '#F8FBFF', 'rgba(12, 12, 12, 0.08)', -3, 28 );
+		$s_set['border_width']       = array( 'unit' => 'px', 'top' => '1', 'right' => '1', 'bottom' => '1', 'left' => '4', 'isLinked' => false );
+		$s_set['border_hover_width'] = array( 'unit' => 'px', 'top' => '1', 'right' => '1', 'bottom' => '1', 'left' => '4', 'isLinked' => false );
+		$sol_cards[] = mash_cs_container( $s_set, array(
+			mash_cs_heading( $sol[0], 'h3', '#0C0C0C', 19, '600' ),
+			mash_cs_text( $sol[1], '#4B5563', 15 ),
 		) );
 	}
 
-	// Results grid
+	// Results (native dark Grid + hover glow & lift)
+	$res_cols  = ( count( $cs['results'] ) === 4 ) ? 2 : 3;
 	$res_cards = array();
 	foreach ( $cs['results'] as $res ) {
-		$ul = '<ul>';
-		foreach ( $res[1] as $li ) {
-			$ul .= '<li>' . esc_html( $li ) . '</li>';
-		}
-		$ul .= '</ul>';
-		$res_cards[] = mash_cs_container( array(
-			'css_classes' => 'mash-cs-result-card',
-			'_is_inner'   => true,
-		), array(
+		$r_set = mash_cs_hover_card_settings( '#141418', 2, 'rgba(255,255,255,0.12)', 'rgba(255,255,255,0.12)', '#007BFF', '#1A1A22', 'rgba(0, 123, 255, 0.2)', -4, 26 );
+		$res_cards[] = mash_cs_container( $r_set, array(
 			mash_cs_heading( $res[0], 'h3', '#FFFFFF', 18, '600' ),
-			mash_cs_widget( 'html', array( 'html' => $ul ) ),
+			mash_cs_text( $res[1], '#D1D5DB', 15 ),
 		) );
 	}
 
-	// More Case Studies (other 3)
-	$more_html = '<div class="mash-cs-grid-3">';
+	// More Case Studies (native 3-col Grid + hover lift)
+	$more_cards = array();
 	foreach ( $case_studies as $other ) {
 		if ( $other['slug'] === $cs['slug'] ) { continue; }
 		$other_url = home_url( '/case-studies/' . $other['slug'] . '/' );
-		$more_html .= '<div class="mash-cs-more-card">';
-		$more_html .= '<span class="mash-cs-badge">' . esc_html( $other['category'] ) . '</span>';
-		$more_html .= '<h3 style="font-family:Poppins,sans-serif;font-size:17px;font-weight:600;color:#0C0C0C;margin:4px 0;line-height:1.35;">' . esc_html( $other['title'] ) . '</h3>';
-		$more_html .= '<a class="mash-cs-more-link" href="' . esc_url( $other_url ) . '">View Case Study &rarr;</a>';
-		$more_html .= '</div>';
+		$m_set     = mash_cs_hover_card_settings( '#F8F9FB', 2, '#E5E7EB', '#E5E7EB', '#007BFF', '#FFFFFF', 'rgba(12, 12, 12, 0.1)', -5, 24 );
+		$m_set['flex_justify_content'] = 'space-between';
+		$more_cards[] = mash_cs_container( $m_set, array(
+			mash_cs_container( array(
+				'content_width'  => 'full',
+				'flex_direction' => 'column',
+				'flex_gap'       => array( 'column' => '12', 'row' => '12', 'isLinked' => true, 'unit' => 'px', 'size' => 12 ),
+				'padding'        => array( 'unit' => 'px', 'top' => '0', 'right' => '0', 'bottom' => '0', 'left' => '0', 'isLinked' => true ),
+				'_is_inner'      => true,
+			), array(
+				mash_cs_badge( $other['category'], false ),
+				mash_cs_heading( $other['title'], 'h3', '#0C0C0C', 17, '600', array( 'typography_line_height' => array( 'unit' => 'em', 'size' => 1.35, 'sizes' => array() ) ) ),
+			) ),
+			mash_cs_button( 'View Case Study →', $other_url, 'primary', array(
+				'text_padding' => array( 'unit' => 'px', 'top' => '10', 'right' => '18', 'bottom' => '10', 'left' => '18', 'isLinked' => false ),
+				'_margin'      => array( 'unit' => 'px', 'top' => '10', 'right' => '0', 'bottom' => '0', 'left' => '0', 'isLinked' => false ),
+			) ),
+		) );
 	}
-	$more_html .= '</div>';
 
+	// Hero items (100% native widgets)
 	$hero_items = array(
-		mash_cs_widget( 'html', array( 'html' => mash_cs_shared_css() ) ),
-		mash_cs_widget( 'html', array(
-			'html' => '<nav class="mash-cs-breadcrumb" aria-label="Breadcrumb"><a href="' . esc_url( home_url( '/case-studies/' ) ) . '">Case Studies</a> / ' . esc_html( $cs['short'] ) . '</nav>',
-		) ),
-		mash_cs_widget( 'html', array(
-			'html' => '<span class="mash-cs-badge mash-cs-badge--dark">' . esc_html( $cs['category'] ) . '</span>',
-		) ),
+		mash_cs_text(
+			'<p style="margin:0;"><a href="' . esc_url( home_url( '/case-studies/' ) ) . '" style="color:#66B2FF;text-decoration:none;">Case Studies</a> <span style="color:#9CA3AF;">/ ' . esc_html( $cs['short'] ) . '</span></p>',
+			'#9CA3AF',
+			13
+		),
+		mash_cs_badge( $cs['category'], true ),
 	);
 	if ( $cs['slug'] === 'msg91-strategic-market-entry' && $msg91_logo_url ) {
-		$hero_items[] = mash_cs_widget( 'html', array(
-			'html' => '<div style="display:inline-flex;align-items:center;background:#FFFFFF;padding:8px 14px;width:fit-content;"><img src="' . esc_url( $msg91_logo_url ) . '" alt="MSG91 logo" style="height:28px;width:auto;display:block;"></div>',
+		$hero_items[] = mash_cs_widget( 'image', array(
+			'image'                 => array( 'url' => $msg91_logo_url, 'id' => $msg91_logo_id, 'size' => '', 'alt' => 'MSG91 logo', 'source' => 'library' ),
+			'image_size'            => 'full',
+			'align'                 => 'left',
+			'width'                 => array( 'unit' => 'px', 'size' => 110, 'sizes' => array() ),
+			'_background_background'=> 'classic',
+			'_background_color'     => '#FFFFFF',
+			'_padding'              => array( 'unit' => 'px', 'top' => '8', 'right' => '12', 'bottom' => '8', 'left' => '12', 'isLinked' => false ),
+			'_element_width'        => 'auto',
+			'_flex_align_self'      => 'flex-start',
 		) );
 	}
 	$hero_items[] = mash_cs_heading( $cs['title'], 'h1', '#FFFFFF', 40, '700', array(
 		'typography_font_size_tablet' => array( 'unit' => 'px', 'size' => 32, 'sizes' => array() ),
 		'typography_font_size_mobile' => array( 'unit' => 'px', 'size' => 26, 'sizes' => array() ),
-		'typography_line_height'      => array( 'unit' => 'em', 'size' => 1.24, 'sizes' => array() ),
 	) );
 	$hero_items[] = mash_cs_text( '<p>' . esc_html( $cs['overview'] ) . '</p>', '#D1D5DB', 17, array(
 		'_element_width'        => 'initial',
@@ -763,29 +751,25 @@ foreach ( $case_studies as $cs ) {
 
 	$hero_bg = isset( $hero_bg_map[ $cs['slug'] ] ) ? $hero_bg_map[ $cs['slug'] ] : array();
 	$detail_elements = array(
-		// 1. Hero (100% native Elementor background_image + background_overlay)
-		mash_cs_band( '#0C0C0C', $hero_items, 92, 'mash-cs-detail-hero', $hero_bg ),
+		// 1. Hero (100% native background_image + background_overlay)
+		mash_cs_band( '#0C0C0C', $hero_items, 92, $hero_bg ),
 		// 2. Key Impact / KPI Strip
 		mash_cs_band( '#0A0A0D', array(
 			mash_cs_eyebrow( 'Key Impact', true ),
-			mash_cs_widget( 'html', array( 'html' => $kpi_html ) ),
+			mash_cs_grid( $kpi_cols, 2, 1, 16, $kpi_cards ),
 		), 44 ),
 		// 3. Challenges
 		mash_cs_band( '#FFFFFF', array(
 			mash_cs_eyebrow( 'The Challenge', false ),
 			mash_cs_heading( 'Challenges', 'h2', '#0C0C0C', 34, '700' ),
-			mash_cs_container( array(
-				'content_width' => 'full',
-				'css_classes'   => 'mash-cs-grid-2',
-				'padding'       => array( 'unit' => 'px', 'top' => '0', 'right' => '0', 'bottom' => '0', 'left' => '0', 'isLinked' => true ),
-				'_is_inner'     => true,
-			), $ch_cards ),
+			mash_cs_grid( 2, 1, 1, 24, $ch_cards ),
 		), 72 ),
 		// 4. Solutions Implemented
 		mash_cs_band( '#F8F9FB', array(
 			mash_cs_eyebrow( 'Our Approach', false ),
 			mash_cs_heading( 'Solutions Implemented', 'h2', '#0C0C0C', 34, '700' ),
 			mash_cs_container( array(
+				'content_width'  => 'full',
 				'flex_direction' => 'column',
 				'flex_gap'       => array( 'column' => '18', 'row' => '18', 'isLinked' => true, 'unit' => 'px', 'size' => 18 ),
 				'padding'        => array( 'unit' => 'px', 'top' => '0', 'right' => '0', 'bottom' => '0', 'left' => '0', 'isLinked' => true ),
@@ -796,40 +780,36 @@ foreach ( $case_studies as $cs ) {
 		mash_cs_band( '#0C0C0C', array(
 			mash_cs_eyebrow( 'Impact', true ),
 			mash_cs_heading( 'Results Achieved', 'h2', '#FFFFFF', 34, '700' ),
+			mash_cs_grid( $res_cols, 2, 1, 22, $res_cards ),
 			mash_cs_container( array(
-				'content_width' => 'full',
-				'css_classes'   => 'mash-cs-grid-3',
-				'padding'       => array( 'unit' => 'px', 'top' => '0', 'right' => '0', 'bottom' => '0', 'left' => '0', 'isLinked' => true ),
-				'_is_inner'     => true,
-			), $res_cards ),
-			mash_cs_widget( 'html', array(
-				'html' => '<div class="mash-cs-takeaway">' . esc_html( $cs['takeaway'] ) . '</div>',
+				'content_width'         => 'full',
+				'background_background' => 'classic',
+				'background_color'      => '#141418',
+				'border_border'         => 'solid',
+				'border_width'          => array( 'unit' => 'px', 'top' => '1', 'right' => '1', 'bottom' => '1', 'left' => '4', 'isLinked' => false ),
+				'border_color'          => 'rgba(255,255,255,0.12)',
+				'padding'               => array( 'unit' => 'px', 'top' => '24', 'right' => '28', 'bottom' => '24', 'left' => '28', 'isLinked' => false ),
+				'_is_inner'             => true,
+			), array(
+				mash_cs_text( '<p style="margin:0;">' . esc_html( $cs['takeaway'] ) . '</p>', '#F3F4F6', 16 ),
 			) ),
 		), 72 ),
 		// 6. More Case Studies + Back link
 		mash_cs_band( '#FFFFFF', array(
 			mash_cs_eyebrow( 'Keep Exploring', false ),
 			mash_cs_heading( 'More Case Studies', 'h2', '#0C0C0C', 32, '700' ),
-			mash_cs_widget( 'html', array( 'html' => $more_html ) ),
-			mash_cs_widget( 'html', array(
-				'html' => '<div style="margin-top:8px;"><a class="mash-cs-back-link" href="' . esc_url( home_url( '/case-studies/' ) ) . '">&larr; Back to All Case Studies</a></div>',
-			) ),
+			mash_cs_grid( 3, 2, 1, 24, $more_cards ),
+			mash_cs_button( '← Back to All Case Studies', home_url( '/case-studies/' ), 'primary' ),
 		), 68 ),
 		// 7. Standard CTA
 		mash_cs_cta_band(),
 	);
 
 	$page_url = home_url( '/case-studies/' . $cs['slug'] . '/' );
-	$schema = array(
+	$schema   = array(
 		'@context' => 'https://schema.org',
 		'@graph'   => array(
-			array(
-				'@type'       => 'WebPage',
-				'@id'         => $page_url . '#webpage',
-				'url'         => $page_url,
-				'name'        => $cs['title'],
-				'description' => $cs['seo_desc'],
-			),
+			array( '@type' => 'WebPage', '@id' => $page_url . '#webpage', 'url' => $page_url, 'name' => $cs['title'], 'description' => $cs['seo_desc'] ),
 			array(
 				'@type'           => 'BreadcrumbList',
 				'@id'             => $page_url . '#breadcrumb',
@@ -863,10 +843,10 @@ foreach ( $case_studies as $cs ) {
 }
 
 // =========================================================================
-// 3. UPDATE MAIN MENU (MENU 3) — add Case Studies after Industries
+// 4. UPDATE MAIN MENU & FOOTER (idempotent)
 // =========================================================================
-$menu_id = 3;
-$items = wp_get_nav_menu_items( $menu_id );
+$menu_id     = 3;
+$items       = wp_get_nav_menu_items( $menu_id );
 $has_cs_menu = false;
 if ( $items ) {
 	foreach ( $items as $it ) {
@@ -890,31 +870,24 @@ if ( ! $has_cs_menu ) {
 	echo "MENU_ALREADY_HAS_CASE_STUDIES\n";
 }
 
-// =========================================================================
-// 4. UPDATE FOOTER (ID 25) — add Case Studies alongside Privacy Policy
-// =========================================================================
 $footer_raw = get_post_meta( 25, '_elementor_data', true );
 if ( $footer_raw && stripos( $footer_raw, 'Case Studies' ) === false ) {
-	$footer_data = json_decode( $footer_raw, true );
+	$footer_data  = json_decode( $footer_raw, true );
 	$added_footer = false;
-	$walk_footer = function( &$nodes ) use ( &$walk_footer, &$added_footer ) {
+	$walk_footer  = function( &$nodes ) use ( &$walk_footer, &$added_footer ) {
 		foreach ( $nodes as &$n ) {
 			if ( ! $added_footer && isset( $n['widgetType'] ) && $n['widgetType'] === 'icon-list' && isset( $n['settings']['icon_list'] ) && is_array( $n['settings']['icon_list'] ) ) {
-				$has_privacy = false;
 				foreach ( $n['settings']['icon_list'] as $li ) {
 					if ( isset( $li['text'] ) && stripos( $li['text'], 'Privacy Policy' ) !== false ) {
-						$has_privacy = true;
+						array_unshift( $n['settings']['icon_list'], array(
+							'_id'           => mash_cs_id( 'fli' ),
+							'text'          => 'Case Studies',
+							'selected_icon' => array( 'value' => '', 'library' => '' ),
+							'link'          => array( 'url' => '/case-studies/', 'is_external' => '', 'nofollow' => '', 'custom_attributes' => '' ),
+						) );
+						$added_footer = true;
 						break;
 					}
-				}
-				if ( $has_privacy ) {
-					array_unshift( $n['settings']['icon_list'], array(
-						'_id'           => mash_cs_id( 'fli' ),
-						'text'          => 'Case Studies',
-						'selected_icon' => array( 'value' => '', 'library' => '' ),
-						'link'          => array( 'url' => '/case-studies/', 'is_external' => '', 'nofollow' => '', 'custom_attributes' => '' ),
-					) );
-					$added_footer = true;
 				}
 			}
 			if ( isset( $n['elements'] ) && is_array( $n['elements'] ) ) {
@@ -928,19 +901,14 @@ if ( $footer_raw && stripos( $footer_raw, 'Case Studies' ) === false ) {
 		delete_post_meta( 25, '_elementor_element_cache' );
 		delete_post_meta( 25, '_elementor_css' );
 		echo "FOOTER_UPDATED=YES\n";
-	} else {
-		echo "FOOTER_UPDATED=NO_MATCH\n";
 	}
 } else {
 	echo "FOOTER_ALREADY_HAS_CASE_STUDIES\n";
 }
 
-// =========================================================================
-// 5. CLEAR CACHES & FLUSH REWRITE RULES
-// =========================================================================
 flush_rewrite_rules();
 if ( class_exists( '\\Elementor\\Plugin' ) ) {
 	\Elementor\Plugin::$instance->files_manager->clear_cache();
 	echo "ELEMENTOR_CACHE_CLEARED\n";
 }
-echo "BUILD_COMPLETE\n";
+echo "NATIVE_BUILD_COMPLETE\n";
