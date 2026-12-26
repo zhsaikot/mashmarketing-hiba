@@ -629,26 +629,31 @@ $msg91_att = get_posts( array(
 	'post_type'      => 'attachment',
 	'posts_per_page' => 1,
 	'post_status'    => 'inherit',
-	's'              => 'MSG91',
+	'meta_key'       => '_wp_attached_file',
+	'meta_value'     => 'client-logo-4',
+	'meta_compare'   => 'LIKE',
 ) );
 if ( ! empty( $msg91_att ) ) {
 	$msg91_logo_url = wp_get_attachment_url( $msg91_att[0]->ID );
 }
+echo "MSG91_LOGO_URL=$msg91_logo_url\n";
 
 $hero_bg_files = array(
-	'lead-management-roi-optimization'        => 'cs-hero-lead-management.jpg',
-	'msg91-strategic-market-entry'            => 'cs-hero-msg91-market-entry.jpg',
-	'mobile-app-launch-scaling'               => 'cs-hero-mobile-app-scaling.jpg',
-	'financial-services-marketing-operations' => 'cs-hero-financial-operations.jpg',
+	'lead-management-roi-optimization'        => 'cs-hero-lead-management',
+	'msg91-strategic-market-entry'            => 'cs-hero-msg91-market-entry',
+	'mobile-app-launch-scaling'               => 'cs-hero-mobile-app-scaling',
+	'financial-services-marketing-operations' => 'cs-hero-financial-operations',
 );
 $hero_bg_map = array();
-foreach ( $hero_bg_files as $slug_key => $fname ) {
+foreach ( $hero_bg_files as $slug_key => $base_name ) {
 	$att = get_posts( array(
 		'post_type'      => 'attachment',
 		'posts_per_page' => 1,
 		'post_status'    => 'inherit',
+		'orderby'        => 'ID',
+		'order'          => 'DESC',
 		'meta_key'       => '_wp_attached_file',
-		'meta_value'     => $fname,
+		'meta_value'     => $base_name,
 		'meta_compare'   => 'LIKE',
 	) );
 	if ( ! empty( $att ) ) {
@@ -657,6 +662,9 @@ foreach ( $hero_bg_files as $slug_key => $fname ) {
 			'url' => wp_get_attachment_url( $att[0]->ID ),
 			'alt' => get_post_meta( $att[0]->ID, '_wp_attachment_image_alt', true ),
 		);
+		echo "HERO_BG_MATCHED $slug_key => ID=" . $att[0]->ID . " URL=" . $hero_bg_map[ $slug_key ]['url'] . "\n";
+	} else {
+		echo "HERO_BG_MISSING $slug_key\n";
 	}
 }
 
@@ -754,6 +762,11 @@ foreach ( $case_studies as $cs ) {
 	) );
 
 	$hero_bg = isset( $hero_bg_map[ $cs['slug'] ] ) ? $hero_bg_map[ $cs['slug'] ] : array();
+	if ( ! empty( $hero_bg['url'] ) ) {
+		$hero_items[] = mash_cs_widget( 'html', array(
+			'html' => '<style>.mash-cs-detail-hero{background-image:linear-gradient(95deg,rgba(12,12,12,0.88) 12%,rgba(12,12,12,0.42) 100%),url("' . esc_url( $hero_bg['url'] ) . '") !important;background-size:cover !important;background-position:center center !important;background-repeat:no-repeat !important;position:relative !important;}.mash-cs-detail-hero > .elementor-background-overlay{display:none !important;}</style>',
+		) );
+	}
 	$detail_elements = array(
 		// 1. Hero
 		mash_cs_band( '#0C0C0C', $hero_items, 92, 'mash-cs-detail-hero', $hero_bg ),
