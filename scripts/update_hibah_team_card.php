@@ -93,9 +93,9 @@ $walk = function( &$nodes ) use ( &$walk, &$updated, $photo_id, $photo_url, $pho
 			$updated['role']++;
 		}
 
-		// Card #1 Short Bio (76ccc0b)
+		// Card #1 Full Bio (76ccc0b) — CSS clamps card preview to 4 lines, dynamic modal displays all 4 paragraphs!
 		if ( $nid === '76ccc0b' && $wt === 'text-editor' ) {
-			$n['settings']['editor'] = '<p>' . esc_html( $card_bio ) . '</p>';
+			$n['settings']['editor'] = $full_bio_html;
 			$updated['bio']++;
 		}
 
