@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name: Mash Marketing Branded Login
- * Description: Customizes the WordPress login page with Mash Marketing brand logo, colors (#007BFF, #0C0C0C), and Poppins typography.
- * Version: 1.0.0
+ * Plugin Name: Mash Marketers Branded Login
+ * Description: Customizes the WordPress login page with Mash Marketers brand logo, colors (#007BFF, #0C0C0C), and Poppins typography.
+ * Version: 1.1.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -25,7 +25,7 @@ add_action( 'login_enqueue_scripts', function () {
  * Output custom brand styles in login_head after WordPress core login CSS.
  */
 add_action( 'login_head', function () {
-	$logo_url = content_url( 'uploads/2024/09/Group-144.svg' );
+	$logo_url = content_url( 'uploads/2026/12/mash-marketers-logo.png' );
 	?>
 	<style id="mash-brand-login-css">
 		:root {
@@ -70,8 +70,8 @@ add_action( 'login_head', function () {
 			background-size: contain;
 			background-position: center;
 			background-repeat: no-repeat;
-			width: 190px;
-			height: 74px;
+			width: 240px;
+			height: 102px;
 			margin: 0 auto;
 			display: block;
 		}
