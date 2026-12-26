@@ -139,10 +139,11 @@ function mash_cs_shared_css() {
 .mash-cs-breadcrumb a:hover{color:#FFFFFF;text-decoration:underline;}
 .mash-cs-badge{display:inline-block;align-self:flex-start;font-family:"Poppins",sans-serif;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;background:#EBF5FF;color:#0056B3;border:1px solid #BFDBFE;border-radius:0;}
 .mash-cs-badge--dark{background:rgba(0,123,255,0.16);color:#7CC0FF;border-color:rgba(0,123,255,0.45);}
-.mash-cs-grid-2{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;width:100%;}
-.mash-cs-grid-3{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;width:100%;}
-.mash-cs-kpi-grid{display:grid !important;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;width:100%;}
-.mash-cs-card{background:#FFFFFF;border:1px solid #E5E7EB;border-top:3px solid #0C0C0C;border-radius:0;padding:32px;display:flex !important;flex-direction:column;height:100%;transition:border-color .22s ease,box-shadow .22s ease,transform .22s ease;}
+.mash-cs-grid-2,.mash-cs-grid-2 > .e-con-inner{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:28px !important;width:100% !important;max-width:100% !important;}
+.mash-cs-grid-3,.mash-cs-grid-3 > .e-con-inner{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:24px !important;width:100% !important;max-width:100% !important;}
+.mash-cs-grid-2 > .e-con-inner > .e-con,.mash-cs-grid-2 > .e-con,.mash-cs-grid-3 > .e-con-inner > .e-con,.mash-cs-grid-3 > .e-con{width:100% !important;max-width:100% !important;min-width:0 !important;}
+.mash-cs-kpi-grid{display:grid !important;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:16px;width:100%;}
+.mash-cs-card{background:#FFFFFF;border:1px solid #E5E7EB;border-top:3px solid #0C0C0C;border-radius:0;padding:32px;display:flex !important;flex-direction:column !important;height:100% !important;width:100% !important;max-width:100% !important;min-width:0 !important;box-sizing:border-box;transition:border-color .22s ease,box-shadow .22s ease,transform .22s ease;}
 .mash-cs-card:hover{border-top-color:#007BFF;box-shadow:0 14px 34px rgba(12,12,12,0.08);transform:translateY(-3px);}
 .mash-cs-card-footer{margin-top:auto !important;padding-top:16px;}
 .mash-cs-stat-header{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid #E5E7EB;padding-bottom:16px;margin-bottom:4px;font-family:"Poppins",sans-serif;}
@@ -171,10 +172,10 @@ function mash_cs_shared_css() {
 .mash-cs-more-link{margin-top:auto;font-family:"Poppins",sans-serif;font-size:13px;font-weight:600;color:#007BFF;text-decoration:none;}
 .mash-cs-more-link:hover{color:#0C0C0C;}
 @media (max-width:1024px){
-  .mash-cs-grid-3{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .mash-cs-grid-3,.mash-cs-grid-3 > .e-con-inner{grid-template-columns:repeat(2,minmax(0,1fr)) !important;}
 }
 @media (max-width:767px){
-  .mash-cs-grid-2,.mash-cs-grid-3{grid-template-columns:1fr;}
+  .mash-cs-grid-2,.mash-cs-grid-2 > .e-con-inner,.mash-cs-grid-3,.mash-cs-grid-3 > .e-con-inner{grid-template-columns:minmax(0,1fr) !important;}
   .mash-cs-card,.mash-cs-challenge-card,.mash-cs-solution-card,.mash-cs-result-card{padding:22px;}
   .mash-cs-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
 }
@@ -555,9 +556,10 @@ $hub_elements = array(
 	mash_cs_band( '#F8F9FB', array(
 		mash_cs_eyebrow( 'Selected Work', false ),
 		mash_cs_container( array(
-			'css_classes' => 'mash-cs-grid-2',
-			'padding'     => array( 'unit' => 'px', 'top' => '0', 'right' => '0', 'bottom' => '0', 'left' => '0', 'isLinked' => true ),
-			'_is_inner'   => true,
+			'content_width' => 'full',
+			'css_classes'   => 'mash-cs-grid-2',
+			'padding'       => array( 'unit' => 'px', 'top' => '0', 'right' => '0', 'bottom' => '0', 'left' => '0', 'isLinked' => true ),
+			'_is_inner'     => true,
 		), $cards_els ),
 	), 80 ),
 	mash_cs_cta_band(),
@@ -720,9 +722,10 @@ foreach ( $case_studies as $cs ) {
 			mash_cs_eyebrow( 'The Challenge', false ),
 			mash_cs_heading( 'Challenges', 'h2', '#0C0C0C', 34, '700' ),
 			mash_cs_container( array(
-				'css_classes' => 'mash-cs-grid-2',
-				'padding'     => array( 'unit' => 'px', 'top' => '0', 'right' => '0', 'bottom' => '0', 'left' => '0', 'isLinked' => true ),
-				'_is_inner'   => true,
+				'content_width' => 'full',
+				'css_classes'   => 'mash-cs-grid-2',
+				'padding'       => array( 'unit' => 'px', 'top' => '0', 'right' => '0', 'bottom' => '0', 'left' => '0', 'isLinked' => true ),
+				'_is_inner'     => true,
 			), $ch_cards ),
 		), 72 ),
 		// 4. Solutions Implemented
@@ -741,9 +744,10 @@ foreach ( $case_studies as $cs ) {
 			mash_cs_eyebrow( 'Impact', true ),
 			mash_cs_heading( 'Results Achieved', 'h2', '#FFFFFF', 34, '700' ),
 			mash_cs_container( array(
-				'css_classes' => 'mash-cs-grid-3',
-				'padding'     => array( 'unit' => 'px', 'top' => '0', 'right' => '0', 'bottom' => '0', 'left' => '0', 'isLinked' => true ),
-				'_is_inner'   => true,
+				'content_width' => 'full',
+				'css_classes'   => 'mash-cs-grid-3',
+				'padding'       => array( 'unit' => 'px', 'top' => '0', 'right' => '0', 'bottom' => '0', 'left' => '0', 'isLinked' => true ),
+				'_is_inner'     => true,
 			), $res_cards ),
 			mash_cs_widget( 'html', array(
 				'html' => '<div class="mash-cs-takeaway">' . esc_html( $cs['takeaway'] ) . '</div>',
