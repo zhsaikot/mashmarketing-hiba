@@ -762,13 +762,8 @@ foreach ( $case_studies as $cs ) {
 	) );
 
 	$hero_bg = isset( $hero_bg_map[ $cs['slug'] ] ) ? $hero_bg_map[ $cs['slug'] ] : array();
-	if ( ! empty( $hero_bg['url'] ) ) {
-		$hero_items[] = mash_cs_widget( 'html', array(
-			'html' => '<style>.mash-cs-detail-hero{background-image:linear-gradient(95deg,rgba(12,12,12,0.88) 12%,rgba(12,12,12,0.42) 100%),url("' . esc_url( $hero_bg['url'] ) . '") !important;background-size:cover !important;background-position:center center !important;background-repeat:no-repeat !important;position:relative !important;}.mash-cs-detail-hero > .elementor-background-overlay{display:none !important;}</style>',
-		) );
-	}
 	$detail_elements = array(
-		// 1. Hero
+		// 1. Hero (100% native Elementor background_image + background_overlay)
 		mash_cs_band( '#0C0C0C', $hero_items, 92, 'mash-cs-detail-hero', $hero_bg ),
 		// 2. Key Impact / KPI Strip
 		mash_cs_band( '#0A0A0D', array(
