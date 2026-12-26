@@ -1,0 +1,40 @@
+name: Deploy Custom Code to cPanel
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'wp-content/mu-plugins/mash-*.php'
+      - '.cpanel.yml'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Deploy custom mu-plugins via SSH
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: ${{ secrets.SSH_PORT }}
+          source: 'wp-content/mu-plugins/mash-*.php'
+          target: '/home/mashmark/public_html/wp-content/mu-plugins'
+          strip_components: 2
+          overwrite: true
+
+      - name: Verify deployed files
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: ${{ secrets.SSH_PORT }}
+          script: |
+            ls -la /home/mashmark/public_html/wp-content/mu-plugins/
