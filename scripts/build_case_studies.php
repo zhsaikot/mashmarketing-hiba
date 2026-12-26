@@ -98,7 +98,7 @@ function mash_cs_button( $text, $url, $variant = 'primary', $extra = array() ) {
 	return mash_cs_widget( 'button', array_merge( $base, $extra ) );
 }
 
-function mash_cs_band( $bg, $inner_elements, $padding_y = 80, $css_classes = '' ) {
+function mash_cs_band( $bg, $inner_elements, $padding_y = 80, $css_classes = '', $bg_image = array() ) {
 	$outer_settings = array(
 		'content_width'          => 'full',
 		'background_background'  => 'classic',
@@ -109,6 +109,25 @@ function mash_cs_band( $bg, $inner_elements, $padding_y = 80, $css_classes = '' 
 		'flex_direction'         => 'column',
 		'flex_align_items'       => 'center',
 	);
+	if ( ! empty( $bg_image['url'] ) ) {
+		$outer_settings['background_image'] = array(
+			'url'    => $bg_image['url'],
+			'id'     => isset( $bg_image['id'] ) ? (int) $bg_image['id'] : '',
+			'size'   => '',
+			'alt'    => isset( $bg_image['alt'] ) ? $bg_image['alt'] : '',
+			'source' => 'library',
+		);
+		$outer_settings['background_position'] = 'center center';
+		$outer_settings['background_repeat']   = 'no-repeat';
+		$outer_settings['background_size']     = 'cover';
+		$outer_settings['background_overlay_background']     = 'gradient';
+		$outer_settings['background_overlay_color']          = 'rgba(12, 12, 12, 0.90)';
+		$outer_settings['background_overlay_color_b']        = 'rgba(12, 12, 12, 0.48)';
+		$outer_settings['background_overlay_color_stop']     = array( 'unit' => '%', 'size' => 15, 'sizes' => array() );
+		$outer_settings['background_overlay_color_b_stop']   = array( 'unit' => '%', 'size' => 100, 'sizes' => array() );
+		$outer_settings['background_overlay_gradient_angle'] = array( 'unit' => 'deg', 'size' => 95, 'sizes' => array() );
+		$outer_settings['background_overlay_opacity']        = array( 'unit' => 'px', 'size' => 1, 'sizes' => array() );
+	}
 	if ( $css_classes ) {
 		$outer_settings['css_classes'] = $css_classes;
 	}
@@ -616,6 +635,31 @@ if ( ! empty( $msg91_att ) ) {
 	$msg91_logo_url = wp_get_attachment_url( $msg91_att[0]->ID );
 }
 
+$hero_bg_files = array(
+	'lead-management-roi-optimization'        => 'cs-hero-lead-management.jpg',
+	'msg91-strategic-market-entry'            => 'cs-hero-msg91-market-entry.jpg',
+	'mobile-app-launch-scaling'               => 'cs-hero-mobile-app-scaling.jpg',
+	'financial-services-marketing-operations' => 'cs-hero-financial-operations.jpg',
+);
+$hero_bg_map = array();
+foreach ( $hero_bg_files as $slug_key => $fname ) {
+	$att = get_posts( array(
+		'post_type'      => 'attachment',
+		'posts_per_page' => 1,
+		'post_status'    => 'inherit',
+		'meta_key'       => '_wp_attached_file',
+		'meta_value'     => $fname,
+		'meta_compare'   => 'LIKE',
+	) );
+	if ( ! empty( $att ) ) {
+		$hero_bg_map[ $slug_key ] = array(
+			'id'  => $att[0]->ID,
+			'url' => wp_get_attachment_url( $att[0]->ID ),
+			'alt' => get_post_meta( $att[0]->ID, '_wp_attachment_image_alt', true ),
+		);
+	}
+}
+
 foreach ( $case_studies as $cs ) {
 	// KPI Strip HTML (inside clean Elementor band)
 	$kpi_html = '<div class="mash-cs-kpi-grid">';
@@ -709,9 +753,10 @@ foreach ( $case_studies as $cs ) {
 		'_element_custom_width' => array( 'unit' => 'px', 'size' => 860, 'sizes' => array() ),
 	) );
 
+	$hero_bg = isset( $hero_bg_map[ $cs['slug'] ] ) ? $hero_bg_map[ $cs['slug'] ] : array();
 	$detail_elements = array(
 		// 1. Hero
-		mash_cs_band( '#0C0C0C', $hero_items, 80 ),
+		mash_cs_band( '#0C0C0C', $hero_items, 92, 'mash-cs-detail-hero', $hero_bg ),
 		// 2. Key Impact / KPI Strip
 		mash_cs_band( '#0A0A0D', array(
 			mash_cs_eyebrow( 'Key Impact', true ),
