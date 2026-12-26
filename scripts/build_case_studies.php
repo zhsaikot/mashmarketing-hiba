@@ -478,7 +478,7 @@ foreach ( $case_studies as $cs ) {
 			'padding'          => array( 'unit' => 'px', 'top' => '0', 'right' => '0', 'bottom' => '0', 'left' => '0', 'isLinked' => true ),
 			'_is_inner'        => true,
 		), array(
-			mash_cs_heading( $cs['hero_stat'], 'div', '#007BFF', 34, '700', array( '_element_width' => 'auto', 'typography_line_height' => array( 'unit' => 'em', 'size' => 1, 'sizes' => array() ) ) ),
+			mash_cs_heading( $cs['hero_stat'], 'div', '#007BFF', 34, '700', array( '_element_width' => 'auto', 'typography_line_height' => array( 'unit' => 'em', 'size' => 1, 'sizes' => array() ), '_padding' => array( 'unit' => 'px', 'top' => '0', 'right' => '10', 'bottom' => '0', 'left' => '0', 'isLinked' => false ) ) ),
 			mash_cs_heading( $cs['hero_label'], 'div', '#6B7280', 13, '500', array( '_element_width' => 'auto' ) ),
 		) ),
 		mash_cs_heading( $cs['index'], 'div', '#9CA3AF', 12, '600', array( '_element_width' => 'auto', 'typography_letter_spacing' => array( 'unit' => 'px', 'size' => 1, 'sizes' => array() ) ) ),
@@ -540,6 +540,26 @@ foreach ( $case_studies as $cs ) {
 	) );
 }
 
+$hub_hero_bg  = array();
+$hub_hero_att = get_posts( array(
+	'post_type'      => 'attachment',
+	'posts_per_page' => 1,
+	'post_status'    => 'inherit',
+	'orderby'        => 'ID',
+	'order'          => 'DESC',
+	'meta_key'       => '_wp_attached_file',
+	'meta_value'     => 'cs-hero-hub',
+	'meta_compare'   => 'LIKE',
+) );
+if ( ! empty( $hub_hero_att ) ) {
+	$hub_hero_bg = array(
+		'id'  => $hub_hero_att[0]->ID,
+		'url' => wp_get_attachment_url( $hub_hero_att[0]->ID ),
+		'alt' => get_post_meta( $hub_hero_att[0]->ID, '_wp_attachment_image_alt', true ),
+	);
+	echo "HUB_HERO_BG_MATCHED => ID=" . $hub_hero_att[0]->ID . "\n";
+}
+
 $hub_elements = array(
 	mash_cs_band( '#0C0C0C', array(
 		mash_cs_eyebrow( 'Initiatives and Achievements', true ),
@@ -551,7 +571,7 @@ $hub_elements = array(
 			'_element_width'        => 'initial',
 			'_element_custom_width' => array( 'unit' => 'px', 'size' => 760, 'sizes' => array() ),
 		) ),
-	), 88 ),
+	), 96, $hub_hero_bg ),
 	mash_cs_band( '#F8F9FB', array(
 		mash_cs_eyebrow( 'Selected Work', false ),
 		mash_cs_grid( 2, 1, 1, 28, $cards_els ),
